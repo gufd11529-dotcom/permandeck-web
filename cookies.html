@@ -44,6 +44,7 @@ footer a{color:var(--paper);text-decoration:none}
 footer a:hover{text-decoration:underline}
 @media(max-width:520px){body{font-size:17px}main{padding-top:40px}th,td{display:block;width:100%;padding:4px 0}th{border-bottom:0;padding-top:12px}}
 </style>
+<script src="js/consent.js"></script>
 </head>
 <body>
 <header class="top"><a href="/" aria-label="Permandeck, inicio" style="border:0"><img src="logo/Permandeck-principal-blanco.png" alt="Permandeck"></a><a href="/">Volver al sitio</a></header>
@@ -54,13 +55,13 @@ footer a:hover{text-decoration:underline}
 <p>Una cookie es un archivito que un sitio guarda en tu navegador. Es simple lo nuestro:</p>
 <h2>Qué usamos hoy</h2>
 <ul>
-<li><strong>Cookies propias:</strong> ninguna. El sitio no guarda cookies ni datos en tu navegador.</li>
-<li><strong>Analítica o publicidad:</strong> ninguna. No medimos tu navegación ni te seguimos.</li>
+<li><strong>Analítica (Google Analytics):</strong> solo si tocás «Aceptar» en el aviso. Guarda cookies como <code>_ga</code> y <code>_ga_*</code> (duran hasta 2 años) para contar visitas de forma agregada. Si rechazás, no se carga nada. Publicidad: ninguna.</li>
+<li><strong>Tu elección:</strong> la guardamos en tu navegador (localStorage, «pd_consent») para no volver a preguntarte.</li>
 <li><strong>Tipografías de Google Fonts:</strong> para mostrar las letras del sitio, tu navegador las pide a servidores de Google. Eso les muestra tu dirección IP. No las usamos para identificarte. Más en la <a href="privacidad.html">política de privacidad</a>.</li>
 <li><strong>Enlace a WhatsApp:</strong> solo cuando tocás el botón, se abre WhatsApp, que tiene sus propias condiciones.</li>
 </ul>
-<h2>Si esto cambia</h2>
-<p>Si algún día usamos herramientas de medición o publicidad que instalen cookies, te vamos a pedir permiso antes con un aviso donde podés aceptar o rechazar, y actualizamos esta página.</p>
+<h2>Cambiar de opinión</h2>
+<p><a href="#" onclick="pdCookies();return false">Tocá acá para volver a elegir</a>. Si antes aceptaste, también podés borrar las cookies desde tu navegador.</p>
 <h2>Cómo borrar cookies de otros sitios</h2>
 <p>Desde la configuración de tu navegador podés ver, bloquear o borrar las cookies cuando quieras.</p>
 <p>Dudas: <a href="mailto:info@permandeck.com">info@permandeck.com</a>.</p>
