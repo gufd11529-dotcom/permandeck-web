@@ -36,7 +36,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se calienta al sol?", "acceptedAnswer": {"@type": "Answer", "text": "Todo piso al sol se calienta. Por eso trabajamos con colores claros, que suelen calentarse menos que los oscuros. Al lado de la piscina recomendamos gris plata o gris antiguo."}}, {"@type": "Question", "name": "¿Resbala cuando está mojado?", "acceptedAnswer": {"@type": "Answer", "text": "Las tablas tienen la superficie con veta, no lisa. Igual, como en cualquier borde de piscina, conviene no correr."}}, {"@type": "Question", "name": "¿Se puede poner sobre tierra o pasto?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Se hace una base firme (piedra partida o contrapiso), se pone tela antimaleza y encima van los soportes regulables con el tirante."}}, {"@type": "Question", "name": "¿Lo colocan ustedes?", "acceptedAnswer": {"@type": "Answer", "text": "Te vendemos el sistema completo. Lo podés colocar vos o con un instalador; si no tenés uno, preguntanos."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de los metros y del color. Usá la calculadora y escribinos: te mandamos el presupuesto con todo el material incluido."}}, {"@type": "Question", "name": "¿Qué mantenimiento necesita?", "acceptedAnswer": {"@type": "Answer", "text": "Barrerlo y, de vez en cuando, lavarlo con agua y jabón. No se lija, no se barniza y no se aceita."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 @property --cap {syntax:'<color>';inherits:true;initial-value:#8e8b8b}
 @property --core{syntax:'<color>';inherits:true;initial-value:#5f5c58}
@@ -133,7 +134,7 @@ section{position:relative}
 .wrap{padding:0 var(--side)}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
 .h2{font-family:var(--h);font-stretch:125%;font-weight:800;font-size:clamp(34px,3.5vw,68px);line-height:.98;letter-spacing:-.025em}
-.steps li h3,.colors li h4,.uses h4,.kit h4,.buy h4,.pros h4{font-family:var(--h);font-stretch:125%;font-weight:700;letter-spacing:-.02em!important}
+.steps li h3,.colors li h3,.uses h3,.kit h3,.buy h3,.pros h3{font-family:var(--h);font-stretch:125%;font-weight:700;letter-spacing:-.02em!important}
 .idx{display:flex;gap:14px;align-items:center;color:var(--mid)}
 :root{--pf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 148 23'%3E%3Cpath fill-rule='evenodd' d='M0 0H148V23H0Z M8 5H20V18H8Z M23.5 5H35.5V18H23.5Z M39 5H51V18H39Z M54.5 5H66.5V18H54.5Z M70 5H82V18H70Z M85.5 5H97.5V18H85.5Z M101 5H113V18H101Z M116.5 5H128.5V18H116.5Z M132 5H140V18H132Z'/%3E%3C/svg%3E")}
 .idx::before,.pf{content:"";display:inline-block;flex:none;width:44px;height:7px;background:currentColor;-webkit-mask:var(--pf) center/100% 100% no-repeat;mask:var(--pf) center/100% 100% no-repeat}
@@ -170,10 +171,10 @@ section{position:relative}
 .colors{grid-column:8/13;align-self:end;list-style:none;border-top:1px solid var(--rule)}
 .colors li{display:grid;grid-template-columns:48px 1fr auto;gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}
 .colors li .chip{width:48px;height:48px;background-size:cover;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-.colors li h4{font-size:clamp(21px,1.7vw,30px);letter-spacing:-.025em;color:rgba(22,21,20,.38);transition:color .35s}
+.colors li h3{font-size:clamp(21px,1.7vw,30px);letter-spacing:-.025em;color:rgba(22,21,20,.62);transition:color .35s}
 .colors li .lbl{color:var(--mid);opacity:0;transition:opacity .35s}
-.colors li:hover h4{color:rgba(22,21,20,.75)}
-.colors li.on h4{color:var(--ink)}
+.colors li:hover h3{color:rgba(22,21,20,.75)}
+.colors li.on h3{color:var(--ink)}
 .colors li.on .lbl{opacity:1}
 .slab{grid-column:1/-1;margin:72px calc(-1*var(--side)) 0;position:relative;height:min(74vh,820px);overflow:hidden;background:#1a1918}
 .slab .row{position:absolute;left:0;right:0;background-repeat:repeat-x}
@@ -207,8 +208,8 @@ section{position:relative}
 .uses li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.6,0,.2,1)}
 .uses li.on::after{transform:scaleX(1)}
 .uses .n{color:var(--mid);padding-top:6px}
-.uses h4{font-size:21px;letter-spacing:-.015em;color:rgba(22,21,20,.4);transition:color .3s}
-.uses li.on h4,.uses li:hover h4{color:var(--ink)}
+.uses h3{font-size:21px;letter-spacing:-.015em;color:rgba(22,21,20,.62);transition:color .3s}
+.uses li.on h3,.uses li:hover h3{color:var(--ink)}
 .uses li.on .n{color:var(--ink)}
 .uses p{font-size:17px;color:#5d5953;margin-top:2px}
 
@@ -247,7 +248,7 @@ section{position:relative}
 .cmp thead th.pd{color:var(--ink)}
 .cmp tbody th{font-family:var(--m);font-size:15px;font-weight:500;color:#55514c;width:22%;padding-top:24px}
 .cmp td{font-size:20px;letter-spacing:-.01em;width:39%}
-.cmp td.old{color:rgba(22,21,20,.45)}
+.cmp td.old{color:rgba(22,21,20,.65)}
 .cmp td.pd{font-weight:600;color:var(--ink);position:relative}
 
 /* kit */
@@ -258,7 +259,7 @@ section{position:relative}
 .kit>div:first-child{padding-left:0}
 .kit svg{width:100%;height:170px;display:block;margin:6px 0 22px}
 .kit .n{color:var(--mid)}
-.kit h4{font-size:17px;letter-spacing:-.015em;margin-top:2px}
+.kit h3{font-size:17px;letter-spacing:-.015em;margin-top:2px}
 .kit p{font-size:17px;color:#5d5953;margin-top:6px;max-width:24ch}
 .kitnote{grid-column:1/-1;margin-top:40px;color:var(--mid)}
 
@@ -293,13 +294,13 @@ section{position:relative}
 .buy>div{position:relative;padding-top:42px}
 .buy>div::before{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;background:var(--ink)}
 .buy .n{color:var(--mid)}
-.buy h4{font-size:19px;letter-spacing:-.015em;margin-top:6px}
+.buy h3{font-size:19px;letter-spacing:-.015em;margin-top:6px}
 .buy p{font-size:17px;color:#5d5953;margin-top:8px;max-width:28ch}
 
 /* profesionales */
 .pros{grid-column:1/-1;margin-top:64px;border-top:1px solid var(--ink)}
 .pros>div{display:grid;grid-template-columns:5fr 7fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.pros h4{font-size:clamp(21px,1.8vw,30px);letter-spacing:-.025em}
+.pros h3{font-size:clamp(21px,1.8vw,30px);letter-spacing:-.025em}
 .pros ul{list-style:none;font-size:17px;color:#5d5953}
 .pros ul li+li{margin-top:6px}
 .pros ul li{display:flex;align-items:center;gap:12px}
@@ -342,7 +343,7 @@ section{position:relative}
 .ctas a:hover .ar{transform:translateX(6px)}
 footer{margin-top:140px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:24px;color:rgba(236,232,225,.72);border-top:1px solid var(--ruleD);padding-top:28px}
 footer .a{grid-column:1/5}footer .b{grid-column:6/8}footer .c{grid-column:8/10}footer .d{grid-column:10/13}
-footer h5{font:inherit;color:rgba(236,232,225,.85);margin-bottom:10px}
+footer h3{font:inherit;color:rgba(236,232,225,.85);margin-bottom:10px}
 footer ul{list-style:none;line-height:1.9}
 footer a:hover{color:var(--paper)}
 footer img{height:15px;width:auto;margin-bottom:16px;opacity:.95}
@@ -410,7 +411,7 @@ footer .e{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;f
   #usos .idx{order:1}#usos .h2{order:2}#usos .uhint{order:3;margin-top:24px}
   #usos .ph{order:4;margin-top:20px}
   #usos .uses{order:5;margin-top:24px}
-  .colors li h4{font-size:20px;white-space:nowrap}
+  .colors li h3{font-size:20px;white-space:nowrap}
   .colors li{min-height:56px}
   #sistema .in{padding-top:76px}
   .menu .x{padding:12px 0 4px;top:12px}
@@ -566,7 +567,7 @@ footer .e a{display:inline-block;padding:12px 0}
 <noscript><style>.mbtn{display:none}.nav{display:flex;flex-wrap:wrap;gap:4px 18px;position:static;background:var(--graph)}.nav ul{display:flex!important;flex-wrap:wrap;gap:4px 18px}.hero{height:auto;min-height:0;padding-bottom:60px}.hero .copy{position:static;max-width:none;padding:60px var(--side) 0}.hero .bar{display:none}#sistema{min-height:0}.draw{display:none}</style></noscript>
 
 <nav class="nav" id="nav">
-  <a href="#top" aria-label="Permandeck, inicio"><img class="logo w" src="logo/Permandeck-principal-blanco.png" width="3160" height="341" alt="Permandeck"><img class="logo k" src="logo/Permandeck-principal-negro.png" width="3160" height="341" alt=""></a>
+  <a href="#top" aria-label="Permandeck, inicio"><picture><source type="image/webp" srcset="logo/Permandeck-principal-blanco.webp"><img class="logo w" src="logo/Permandeck-principal-blanco.png" width="3160" height="341" alt="Permandeck"></picture><picture><source type="image/webp" srcset="logo/Permandeck-principal-negro.webp"><img class="logo k" src="logo/Permandeck-principal-negro.png" width="3160" height="341" alt=""></picture></a>
   <ul>
     <li><a href="#sistema">Sistema</a></li>
     <li><a href="#material">Material</a></li>
@@ -648,9 +649,9 @@ footer .e a{display:inline-block;padding:12px 0}
       <p>Una capa exterior coextruida envuelve el núcleo de la tabla. Es la que pisás, la que recibe el sol y el agua, y la que no pide lija ni barniz.</p>
     </div>
     <ul class="colors" id="colors">
-      <li data-c="teca"><span class="chip" style="background-image:url(img/tex-teca.jpg)"></span><h4>Teca</h4><span class="lbl">Color de referencia</span></li>
-      <li data-c="antiguo"><span class="chip" style="background-image:url(img/tex-gris-antiguo.jpg)"></span><h4>Gris antiguo</h4><span class="lbl">Color de referencia</span></li>
-      <li data-c="plata" class="on"><span class="chip" style="background-image:url(img/tex-gris-plata.jpg)"></span><h4>Gris plata</h4><span class="lbl">Color de referencia</span></li>
+      <li data-c="teca"><span class="chip" style="background-image:url(img/tex-teca.jpg)"></span><h3>Teca</h3><span class="lbl">Color de referencia</span></li>
+      <li data-c="antiguo"><span class="chip" style="background-image:url(img/tex-gris-antiguo.jpg)"></span><h3>Gris antiguo</h3><span class="lbl">Color de referencia</span></li>
+      <li data-c="plata" class="on"><span class="chip" style="background-image:url(img/tex-gris-plata.jpg)"></span><h3>Gris plata</h3><span class="lbl">Color de referencia</span></li>
     </ul>
     <div class="slab" id="slab">
       <div class="swipe" id="swipe"></div>
@@ -689,10 +690,10 @@ footer .e a{display:inline-block;padding:12px 0}
   <div class="wrap grid">
     <figure class="ph" id="ph">
       <div class="imgs">
-        <img class="on" data-u="0" src="img/amb-borde.jpg" width="1800" height="1013" loading="lazy" alt="Deck gris plata en el borde de una piscina">
-        <img data-u="1" src="img/amb-terraza.jpg" width="1800" height="1013" loading="lazy" alt="Deck en una terraza frente a los médanos">
-        <img data-u="2" src="img/amb-jardin.jpg" width="1800" height="1013" loading="lazy" alt="Deck en un jardín">
-        <img data-u="3" src="img/amb-complejo.jpg" width="1800" height="1013" loading="lazy" alt="Deck en un complejo con piscina">
+        <picture><source type="image/webp" srcset="img/amb-borde.webp"><img class="on" data-u="0" src="img/amb-borde.jpg" width="1800" height="1013" loading="lazy" alt="Deck gris plata en el borde de una piscina"></picture>
+        <picture><source type="image/webp" srcset="img/amb-terraza.webp"><img data-u="1" src="img/amb-terraza.jpg" width="1800" height="1013" loading="lazy" alt="Deck en una terraza frente a los médanos"></picture>
+        <picture><source type="image/webp" srcset="img/amb-jardin.webp"><img data-u="2" src="img/amb-jardin.jpg" width="1800" height="1013" loading="lazy" alt="Deck en un jardín"></picture>
+        <picture><source type="image/webp" srcset="img/amb-complejo.webp"><img data-u="3" src="img/amb-complejo.jpg" width="1800" height="1013" loading="lazy" alt="Deck en un complejo con piscina"></picture>
       </div>
       <figcaption class="cap lbl"><span id="phcap">Piscinas</span><span>Imagen ilustrativa, color referencial</span></figcaption>
     </figure>
@@ -701,10 +702,10 @@ footer .e a{display:inline-block;padding:12px 0}
       <h2 class="h2" style="margin-top:26px">Hecho para<br>estar afuera.</h2>
       <p class="uhint lbl">Elegí un uso para ver su foto</p>
       <ul class="uses" id="uses">
-        <li class="on" data-u="0"><span class="n lbl">01</span><span class="go2" aria-hidden="true">→</span><div><h4>Piscinas</h4><p>Bordes y solariums que se pisan descalzos.</p></div></li>
-        <li data-u="1"><span class="n lbl">02</span><span class="go2" aria-hidden="true">→</span><div><h4>Terrazas</h4><p>Sobre la losa existente, con soportes regulables.</p></div></li>
-        <li data-u="2"><span class="n lbl">03</span><span class="go2" aria-hidden="true">→</span><div><h4>Jardines</h4><p>Decks y caminos separados del suelo.</p></div></li>
-        <li data-u="3"><span class="n lbl">04</span><span class="go2" aria-hidden="true">→</span><div><h4>Hoteles y complejos</h4><p>Grandes superficies, un solo lugar de compra. Consultanos las condiciones.</p></div></li>
+        <li class="on" data-u="0"><span class="n lbl">01</span><span class="go2" aria-hidden="true">→</span><div><h3>Piscinas</h3><p>Bordes y solariums que se pisan descalzos.</p></div></li>
+        <li data-u="1"><span class="n lbl">02</span><span class="go2" aria-hidden="true">→</span><div><h3>Terrazas</h3><p>Sobre la losa existente, con soportes regulables.</p></div></li>
+        <li data-u="2"><span class="n lbl">03</span><span class="go2" aria-hidden="true">→</span><div><h3>Jardines</h3><p>Decks y caminos separados del suelo.</p></div></li>
+        <li data-u="3"><span class="n lbl">04</span><span class="go2" aria-hidden="true">→</span><div><h3>Hoteles y complejos</h3><p>Grandes superficies, un solo lugar de compra. Consultanos las condiciones.</p></div></li>
       </ul>
     </div>
   </div>
@@ -741,11 +742,11 @@ footer .e a{display:inline-block;padding:12px 0}
       <p>Todo lo que lleva el deck, de un solo lugar. No tenés que salir a buscar herrajes ni piezas sueltas.</p>
     </div>
     <div class="kit" id="kitg">
-      <div><svg data-k="0"></svg><span class="n lbl">01</span><h4>Soportes</h4><p>Regulan la altura y dejan todo a nivel.</p></div>
-      <div><svg data-k="1"></svg><span class="n lbl">02</span><h4>Tirante</h4><p>Aluminio: la estructura que no se pudre.</p></div>
-      <div><svg data-k="2"></svg><span class="n lbl">03</span><h4>Clips y tornillos</h4><p>Fijan las tablas sin que se vea nada.</p></div>
-      <div><svg data-k="3"></svg><span class="n lbl">04</span><h4>Tablas</h4><p>Coextruidas, de 2,9 m, en tres colores.</p></div>
-      <div><svg data-k="4"></svg><span class="n lbl">05</span><h4>Perfil de borde</h4><p>Cierra los costados con una terminación prolija.</p></div>
+      <div><svg data-k="0"></svg><span class="n lbl">01</span><h3>Soportes</h3><p>Regulan la altura y dejan todo a nivel.</p></div>
+      <div><svg data-k="1"></svg><span class="n lbl">02</span><h3>Tirante</h3><p>Aluminio: la estructura que no se pudre.</p></div>
+      <div><svg data-k="2"></svg><span class="n lbl">03</span><h3>Clips y tornillos</h3><p>Fijan las tablas sin que se vea nada.</p></div>
+      <div><svg data-k="3"></svg><span class="n lbl">04</span><h3>Tablas</h3><p>Coextruidas, de 2,9 m, en tres colores.</p></div>
+      <div><svg data-k="4"></svg><span class="n lbl">05</span><h3>Perfil de borde</h3><p>Cierra los costados con una terminación prolija.</p></div>
     </div>
   </div>
 </section>
@@ -795,10 +796,10 @@ footer .e a{display:inline-block;padding:12px 0}
       <h2 class="h2" style="margin-top:26px">Cuatro pasos,<br>sin vueltas.</h2>
     </div>
     <div class="buy">
-      <div><span class="n lbl">01</span><h4>Mandanos las medidas</h4><p>Largo, ancho y una foto del lugar, por WhatsApp.</p></div>
-      <div><span class="n lbl">02</span><h4>Recibí el presupuesto</h4><p>Con todo el material del sistema incluido.</p></div>
-      <div><span class="n lbl">03</span><h4>Elegí el color</h4><p>Consultanos por muestras para verlo al sol antes de decidir.</p></div>
-      <div><span class="n lbl">04</span><h4>Coordinamos la entrega</h4><p>Acordamos con vos cómo y cuándo te llega.</p></div>
+      <div><span class="n lbl">01</span><h3>Mandanos las medidas</h3><p>Largo, ancho y una foto del lugar, por WhatsApp.</p></div>
+      <div><span class="n lbl">02</span><h3>Recibí el presupuesto</h3><p>Con todo el material del sistema incluido.</p></div>
+      <div><span class="n lbl">03</span><h3>Elegí el color</h3><p>Consultanos por muestras para verlo al sol antes de decidir.</p></div>
+      <div><span class="n lbl">04</span><h3>Coordinamos la entrega</h3><p>Acordamos con vos cómo y cuándo te llega.</p></div>
     </div>
   </div>
 </section>
@@ -812,9 +813,9 @@ footer .e a{display:inline-block;padding:12px 0}
       <p>Instaladores, arquitectos y comercios: todo el sistema en una sola compra y la ficha técnica para tus clientes.</p>
     </div>
     <div class="pros">
-      <div><h4>Instaladores y carpinteros</h4><ul><li>Sistema completo en una sola compra</li><li>Ficha técnica para tus clientes</li></ul></div>
-      <div><h4>Piscineros, arquitectos y paisajistas</h4><ul><li>Ficha técnica para tus proyectos</li><li>Cálculo de material por obra</li><li>Cotización por volumen</li></ul></div>
-      <div><h4>Barracas y ferreterías</h4><ul><li>Ficha técnica en PDF</li><li>Reposición con stock local</li></ul></div>
+      <div><h3>Instaladores y carpinteros</h3><ul><li>Sistema completo en una sola compra</li><li>Ficha técnica para tus clientes</li></ul></div>
+      <div><h3>Piscineros, arquitectos y paisajistas</h3><ul><li>Ficha técnica para tus proyectos</li><li>Cálculo de material por obra</li><li>Cotización por volumen</li></ul></div>
+      <div><h3>Barracas y ferreterías</h3><ul><li>Ficha técnica en PDF</li><li>Reposición con stock local</li></ul></div>
     </div>
     <div class="procta"><a class="btn" id="waPro" href="#" target="_blank" rel="noopener"><span>Consultanos las condiciones</span><span class="ar">→</span></a></div>
   </div>
@@ -864,11 +865,11 @@ footer .e a{display:inline-block;padding:12px 0}
   </div>
   <div class="wrap">
     <footer>
-      <div class="a"><img src="logo/Permandeck-principal-blanco.png" alt="Permandeck" width="3160" height="341" loading="lazy"><br>Deck coextruido con clip oculto y tirante de aluminio.</div>
-      <div class="b"><h5>Producto</h5><ul><li><a href="#sistema">El sistema</a></li><li><a href="#material">Material y colores</a></li><li><a href="#kit">Qué incluye</a></li><li><a href="#calculadora">Calculadora</a></li></ul></div>
-      <div class="c"><h5>Clientes</h5><ul><li><a href="#comprar">Cómo comprar</a></li><li><a href="#profesionales">Profesionales</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="Permandeck-ficha-tecnica.pdf" target="_blank" rel="noopener">Ficha técnica (PDF)</a></li></ul></div>
-      <div class="d"><h5>Contacto</h5><ul><li><a href="#contacto">Formulario de consulta</a></li><li><a class="wal" href="#" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
-      <div class="g" style="grid-column:1/-1"><h5>Guías</h5><ul style="display:flex;flex-wrap:wrap;gap:0 24px"><li><a href="deck-para-piscina.html">Deck para piscina</a></li><li><a href="deck-para-terraza.html">Deck para terraza y balcón</a></li><li><a href="deck-punta-del-este.html">Deck en Punta del Este y Maldonado</a></li><li><a href="deck-montevideo.html">Deck en Montevideo</a></li><li><a href="deck-costa-de-oro.html">Deck en la Costa de Oro</a></li><li><a href="deck-wpc-vs-madera.html">Deck WPC o madera</a></li></ul></div>
+      <div class="a"><picture><source type="image/webp" srcset="logo/Permandeck-principal-blanco.webp"><img src="logo/Permandeck-principal-blanco.png" alt="Permandeck" width="3160" height="341" loading="lazy"></picture><br>Deck coextruido con clip oculto y tirante de aluminio.</div>
+      <div class="b"><h3>Producto</h3><ul><li><a href="#sistema">El sistema</a></li><li><a href="#material">Material y colores</a></li><li><a href="#kit">Qué incluye</a></li><li><a href="#calculadora">Calculadora</a></li></ul></div>
+      <div class="c"><h3>Clientes</h3><ul><li><a href="#comprar">Cómo comprar</a></li><li><a href="#profesionales">Profesionales</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="Permandeck-ficha-tecnica.pdf" target="_blank" rel="noopener">Ficha técnica (PDF)</a></li></ul></div>
+      <div class="d"><h3>Contacto</h3><ul><li><a href="#contacto">Formulario de consulta</a></li><li><a class="wal" href="#" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+      <div class="g" style="grid-column:1/-1"><h3>Guías</h3><ul style="display:flex;flex-wrap:wrap;gap:0 24px"><li><a href="deck-para-piscina.html">Deck para piscina</a></li><li><a href="deck-para-terraza.html">Deck para terraza y balcón</a></li><li><a href="deck-punta-del-este.html">Deck en Punta del Este y Maldonado</a></li><li><a href="deck-montevideo.html">Deck en Montevideo</a></li><li><a href="deck-costa-de-oro.html">Deck en la Costa de Oro</a></li><li><a href="deck-wpc-vs-madera.html">Deck WPC o madera</a></li></ul></div>
       <div class="e"><span>© 2026 Permandeck, marca de Grupo Meridian</span><span class="legal"><a href="aviso-legal.html">Aviso legal</a><i aria-hidden="true">·</i><a href="privacidad.html">Privacidad</a><i aria-hidden="true">·</i><a href="cookies.html">Cookies</a><i aria-hidden="true">·</i><a href="terminos.html">Términos y garantía</a><i aria-hidden="true">·</i><a href="arrepentimiento.html">Botón de arrepentimiento</a></span><span>Imágenes y texturas ilustrativas; el color puede variar.</span></div>
     </footer>
   </div>
@@ -1061,7 +1062,7 @@ const ease=t=>1-Math.pow(1-t,3);
 
 /* ===== usos: la foto sigue a la fila ===== */
 (()=>{const lis=document.querySelectorAll('#uses li'),ims=document.querySelectorAll('#ph img'),cap=document.getElementById('phcap');
-  const go=li=>{const u=li.dataset.u;lis.forEach(l=>l.classList.toggle('on',l===li));ims.forEach(i=>i.classList.toggle('on',i.dataset.u===u));cap.textContent=li.querySelector('h4').textContent};
+  const go=li=>{const u=li.dataset.u;lis.forEach(l=>l.classList.toggle('on',l===li));ims.forEach(i=>i.classList.toggle('on',i.dataset.u===u));cap.textContent=li.querySelector('h3').textContent};
   lis.forEach(li=>{li.addEventListener('mouseenter',()=>go(li));li.addEventListener('click',()=>go(li))});})();
 
 /* ===== whatsapp, menú ===== */
