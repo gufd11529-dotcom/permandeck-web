@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permandeck — Deck coextruido, sistema completo</title>
+<meta name="description" content="Permandeck: deck coextruido para piscinas, terrazas y jardines en Uruguay. Sistema completo con tirante de aluminio, clip oculto y soportes. Sin lijar ni barnizar.">
+<link rel="canonical" href="https://permandeck.com/">
+<link rel="icon" type="image/png" href="logo/Permandeck-icono-color.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://permandeck.com/">
+<meta property="og:title" content="Permandeck — Deck coextruido, sistema completo">
+<meta property="og:description" content="Deck coextruido para piscinas, terrazas y jardines. Sin lijar ni barnizar.">
+<meta property="og:image" content="https://permandeck.com/img/amb-piscina.jpg">
+<meta name="theme-color" content="#141312">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@property --cap {syntax:'<color>';inherits:true;initial-value:#8e8b8b}
+@property --core{syntax:'<color>';inherits:true;initial-value:#5f5c58}
+@property --acc {syntax:'<color>';inherits:true;initial-value:#b8b6b3}
+:root{
+  --ink:#161514; --graph:#141312; --graph2:#1d1c1a; --stone:#e8e5df; --stone2:#f1efeb; --mid:#6b665f; --rule:rgba(22,21,20,.16); --ruleD:rgba(236,232,225,.16);
+  --paper:#ece8e1;
+  --cap:#8e8b8b; --core:#5f5c58; --acc:#b8b6b3;
+  transition:--cap 1.1s cubic-bezier(.6,0,.2,1) .15s,--core 1.1s cubic-bezier(.6,0,.2,1) .15s,--acc .9s ease;
+  --pad:clamp(20px,4.2vw,72px);
+  --side:max(var(--pad),calc((100vw - 1680px) / 2 + var(--pad)));
+  --f:'Schibsted Grotesk',system-ui,sans-serif; --m:'Schibsted Grotesk',system-ui,sans-serif; --h:'Archivo','Schibsted Grotesk',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+body{overflow-x:clip}
+body{font-family:var(--f);color:var(--ink);background:var(--stone);font-size:18px;line-height:1.5;font-feature-settings:"ss01","tnum" 0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.lbl{font-family:var(--m);font-size:15px;font-weight:500;letter-spacing:0;font-feature-settings:normal}
+.num{font-feature-settings:normal}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px var(--side);color:var(--paper);transition:none}
+.nav.solid{background:var(--graph);box-shadow:0 1px 0 var(--ruleD)}
+.nav.solid.light{background:var(--stone);box-shadow:0 1px 0 var(--rule)}
+.nav .logo{height:17px;width:auto}
+.nav .logo.k{display:none}
+.nav.light{color:var(--ink)}
+.nav.light ul a{opacity:.9}
+.nav.light .logo.w{display:none}.nav.light .logo.k{display:block}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:15px}
+.nav ul a{position:relative;opacity:.78;transition:opacity .25s}
+.nav ul a:hover{opacity:1}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.6,0,.2,1)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav .right{justify-self:end;display:flex;gap:26px;align-items:center;font-size:15px}
+.nav .right a.navbtn{background:var(--paper);color:var(--ink);padding:10px 16px;font-weight:600;transition:none}
+.nav .right a.navbtn:hover{background:#fff}
+.nav.light .right a.navbtn{background:var(--ink);color:var(--paper)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:radial-gradient(120% 90% at 78% 70%,#262421 0%,#151413 55%,#0f0e0d 100%);color:var(--paper)}
+.hero .copy{position:absolute;left:var(--side);top:clamp(120px,17vh,170px);z-index:5;max-width:min(640px,46vw)}
+.hero h1{font-family:var(--h);font-stretch:125%;font-weight:800;font-size:clamp(48px,5.6vw,150px);line-height:.92;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .sub{margin-top:26px;font-size:clamp(22px,1.9vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.2;color:var(--paper)}
+.hero .acts{display:flex;gap:34px;align-items:center;flex-wrap:wrap;margin-top:34px}
+.hero .acts .go{margin-top:0}
+.hero p.lede{margin-top:14px;font-size:clamp(17px,1.25vw,21px);line-height:1.5;max-width:31ch;color:rgba(236,232,225,.72)}
+.hero .go{display:inline-flex;align-items:center;gap:18px;margin-top:38px;font-size:17px;font-weight:500}
+.hero .go i{display:block;width:64px;height:1px;background:currentColor;position:relative;transition:width .45s cubic-bezier(.6,0,.2,1)}
+.hero .go i::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.hero .go:hover i{width:96px}
+
+.stage{position:absolute;inset:0;perspective:1500px;perspective-origin:62% 30%;pointer-events:none}
+.rig{position:absolute;left:var(--bx);top:var(--by);width:760px;height:118px;transform-style:preserve-3d;
+  transform:scale(var(--s,1)) rotateX(-24deg) rotateY(-31deg);transform-origin:50% 50%}
+.board{position:absolute;left:0;top:0;width:760px;height:118px;transform-style:preserve-3d}
+.board.b2{transform:translate3d(786px,0,-640px)}
+.board.b3{transform:translate3d(786px,0,-1300px)}
+.board .face{position:absolute;backface-visibility:hidden}
+.board .end{left:0;top:0;width:760px;height:118px}
+.board .end svg{width:100%;height:100%;overflow:visible;display:block}
+.board .top{left:0;top:-3400px;width:760px;height:3400px;transform-origin:50% 100%;transform:rotateX(90deg);overflow:hidden;background:var(--cap)}
+.board .top .tx{position:absolute;inset:0;background-size:100% auto;background-repeat:repeat-y;background-position:0 100%;opacity:0}
+.board .top .tx.on{opacity:1}
+.board .top .lit{position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(0,0,0,0) 0%,rgba(15,14,13,.25) 18%,rgba(15,14,13,.82) 52%,#0f0e0d 78%),
+  linear-gradient(90deg,rgba(255,250,240,.16),rgba(255,250,240,0) 38%,rgba(0,0,0,.22) 100%)}
+.board .top .sheen{position:absolute;left:-10%;right:-10%;height:420px;bottom:-460px;background:linear-gradient(to top,rgba(255,248,236,0),rgba(255,248,236,.26) 50%,rgba(255,248,236,0));mix-blend-mode:screen}
+html.js-ready .board .top .sheen{animation:sweep 2.2s cubic-bezier(.45,0,.2,1) .9s both}
+@keyframes sweep{from{transform:translateY(0)}to{transform:translateY(-1900px)}}
+@media (prefers-reduced-motion:reduce){html.js-ready .board .top .sheen{animation:none}.cif.lit>div::after{animation:none}}
+.board .side{left:760px;top:0;width:3400px;height:118px;transform-origin:0 50%;transform:rotateY(90deg);
+  background:linear-gradient(to bottom,var(--cap) 0,var(--cap) 32%,#0b0a09 32.5%,#0b0a09 64%,var(--cap) 64.5%);}
+.board .side::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(15,14,13,.95) 40%,#0f0e0d 70%)}
+.board.b2 .top .lit{background:
+  linear-gradient(to top,rgba(0,0,0,.1) 0%,rgba(15,14,13,.4) 18%,rgba(15,14,13,.88) 50%,#0f0e0d 75%),
+  linear-gradient(90deg,rgba(255,250,240,.1),rgba(0,0,0,.25) 100%)}
+.floor{position:absolute;left:calc(var(--bx) - 120px);top:calc(var(--by) + 40px);width:1100px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0));transform:scale(var(--s,1));filter:blur(8px)}
+
+.hero .anno{position:absolute;z-index:4;color:rgba(236,232,225,.62);padding-left:14px;border-left:1px solid rgba(236,232,225,.35)}
+.hero .anno::before{content:"";position:absolute;left:-4px;top:-22px;width:7px;height:7px;border-radius:50%;background:var(--paper)}
+.hero .anno::after{content:"";position:absolute;left:-1px;top:-16px;width:1px;height:16px;background:rgba(236,232,225,.35)}
+.hero .anno b{font-weight:500;color:var(--paper)}
+.hero .bar{position:absolute;left:var(--side);right:var(--side);bottom:28px;z-index:6;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:end;border-top:1px solid var(--ruleD);padding-top:18px}
+.sel{display:flex;gap:6px;align-items:center}
+.sel .lbl{margin-right:16px;color:rgba(236,232,225,.72)}
+.sw{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid transparent;cursor:pointer;background:none;color:rgba(236,232,225,.62);font:inherit;transition:color .3s,border-color .3s}
+.sw span.c{width:22px;height:22px;background-size:cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sw:hover{color:var(--paper)}
+.sw.on{color:var(--paper);border-color:rgba(236,232,225,.35)}
+.facts{display:flex;gap:44px;justify-self:end;color:rgba(236,232,225,.72)}
+.facts b{display:block;font-weight:500;color:var(--paper);font-size:15px;margin-top:3px}
+
+/* ---------- comunes ---------- */
+section{position:relative}
+.wrap{padding:0 var(--side)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.h2{font-family:var(--h);font-stretch:125%;font-weight:800;font-size:clamp(34px,3.5vw,68px);line-height:.98;letter-spacing:-.025em}
+.steps li h3,.colors li h4,.uses h4,.kit h4,.buy h4,.pros h4{font-family:var(--h);font-stretch:125%;font-weight:700;letter-spacing:-.02em!important}
+.idx{display:flex;gap:14px;align-items:center;color:var(--mid)}
+:root{--pf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 148 23'%3E%3Cpath fill-rule='evenodd' d='M0 0H148V23H0Z M8 5H20V18H8Z M23.5 5H35.5V18H23.5Z M39 5H51V18H39Z M54.5 5H66.5V18H54.5Z M70 5H82V18H70Z M85.5 5H97.5V18H85.5Z M101 5H113V18H101Z M116.5 5H128.5V18H116.5Z M132 5H140V18H132Z'/%3E%3C/svg%3E")}
+.idx::before,.pf{content:"";display:inline-block;flex:none;width:44px;height:7px;background:currentColor;-webkit-mask:var(--pf) center/100% 100% no-repeat;mask:var(--pf) center/100% 100% no-repeat}
+.idx::before{width:50px;height:8px;opacity:.85}
+
+
+/* ---------- sistema ---------- */
+#sistema,.pin-spacer:has(#sistema){background:var(--stone)}
+#sistema{background:var(--stone);height:100vh;min-height:720px;overflow:hidden}
+#sistema .in{height:100%;display:grid;grid-template-columns:minmax(340px,29%) 1fr;gap:2vw;padding:120px var(--side) 48px}
+#sistema .txt{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(18px,3.2vh,40px);min-height:0}
+#sistema .txt .h2{padding-bottom:0!important;height:auto}
+#sistema .h2{font-size:clamp(32px,3.1vw,60px)}
+#sistema .lede{margin-top:22px;color:#55514c;max-width:30ch;font-size:17px}
+.steps{list-style:none;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:44px 1fr;padding:14px 0 15px;border-bottom:1px solid var(--rule);transition:color .4s}
+.steps li .n{color:var(--mid);padding-top:3px}
+.steps li h3{font-size:16px;font-weight:600;letter-spacing:-.01em;color:rgba(22,21,20,.42);transition:color .4s}
+.steps li p{font-size:17px;color:#5d5953;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s cubic-bezier(.6,0,.2,1),opacity .4s,margin .4s}
+.steps li.on h3{color:var(--ink)}
+.steps li.on .n{color:var(--ink)}
+.steps li.on p{max-height:60px;opacity:1;margin-top:4px}
+.steps li.done h3{color:rgba(22,21,20,.72)}
+.steps.all li h3{color:var(--ink)}.steps.all li p{max-height:60px;opacity:1;margin-top:4px}.steps.all li .n{color:var(--ink)}
+.draw{position:relative;min-height:0}
+.draw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.draw .prog{position:absolute;right:0;top:0;color:var(--mid)}
+.draw .prog b{color:var(--ink);font-weight:500}
+.lab text{font-family:var(--m);font-feature-settings:normal}
+
+/* ---------- material ---------- */
+#material{background:var(--stone2);padding:140px 0 120px}
+#material .head{grid-column:1/7}
+#material .head p{margin-top:26px;max-width:40ch;color:#55514c}
+.colors{grid-column:8/13;align-self:end;list-style:none;border-top:1px solid var(--rule)}
+.colors li{display:grid;grid-template-columns:48px 1fr auto;gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.colors li .chip{width:48px;height:48px;background-size:cover;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.colors li h4{font-size:clamp(21px,1.7vw,30px);letter-spacing:-.025em;color:rgba(22,21,20,.38);transition:color .35s}
+.colors li .lbl{color:var(--mid);opacity:0;transition:opacity .35s}
+.colors li:hover h4{color:rgba(22,21,20,.75)}
+.colors li.on h4{color:var(--ink)}
+.colors li.on .lbl{opacity:1}
+.slab{grid-column:1/-1;margin:72px calc(-1*var(--side)) 0;position:relative;height:min(74vh,820px);overflow:hidden;background:#1a1918}
+.slab .row{position:absolute;left:0;right:0;background-repeat:repeat-x}
+.slab .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,252,245,.20),rgba(255,252,245,0) 38%,rgba(0,0,0,.16) 78%,rgba(0,0,0,.34)),linear-gradient(to bottom,rgba(0,0,0,.0) 60%,rgba(0,0,0,.25));pointer-events:none;z-index:3}
+.slab .cap{position:absolute;left:var(--side);bottom:22px;color:rgba(255,255,255,.86);z-index:4;display:flex;gap:28px}
+.slab .cap span:last-child{color:rgba(255,255,255,.6)}
+.slab .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.slab .swipe{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:inset(0 100% 0 0)}
+.profile{grid-column:1/7;margin-top:84px}
+.profile svg{width:100%;max-width:640px;height:auto;display:block;overflow:visible}
+.profile .lbl{color:var(--mid);margin-top:18px;display:block}
+.specs{grid-column:8/13;margin-top:84px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-self:start}
+.specs div{padding:16px 0 18px;border-top:1px solid var(--rule)}
+.specs dt{color:var(--mid)}
+.specs dd{font-feature-settings:'lnum';margin-top:6px;font-family:var(--f);font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+
+/* ---------- usos ---------- */
+#usos{background:var(--stone);padding:140px 0 120px}
+#usos .ph{grid-column:1/8;position:relative}
+#usos .ph .imgs{position:relative;height:min(80vh,820px);overflow:hidden;background:#cfcac2}
+#usos .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#usos .ph img.on{opacity:1;transform:none}
+#usos .ph .cap{display:flex;justify-content:space-between;margin-top:12px;color:var(--mid)}
+#usos .r{grid-column:9/13;display:flex;flex-direction:column}
+#usos .r .h2{font-size:clamp(32px,3.2vw,62px)}
+.uses{list-style:none;margin-top:14px;border-top:1px solid var(--rule)}
+.uhint{margin-top:56px;color:var(--mid)}
+.uses li .go2{position:absolute;right:0;top:24px;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+.uses li.on .go2{opacity:1;transform:none}
+.uses li{display:grid;grid-template-columns:44px 1fr;padding:20px 0;border-bottom:1px solid var(--rule);cursor:pointer;position:relative}
+.uses li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.uses li.on::after{transform:scaleX(1)}
+.uses .n{color:var(--mid);padding-top:6px}
+.uses h4{font-size:21px;letter-spacing:-.015em;color:rgba(22,21,20,.4);transition:color .3s}
+.uses li.on h4,.uses li:hover h4{color:var(--ink)}
+.uses li.on .n{color:var(--ink)}
+.uses p{font-size:17px;color:#5d5953;margin-top:2px}
+
+/* ---------- secciones nuevas: comunes ---------- */
+.sec{padding:140px 0}
+#cifras{background:#0c0b0a;padding:6px 0}
+.cif{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 calc(var(--side) - clamp(16px,1.6vw,30px))}
+.cif>div{background:linear-gradient(180deg,#1d1c1a,#171615);padding:clamp(34px,4.2vw,72px) clamp(16px,1.6vw,30px) clamp(26px,2.6vw,44px);position:relative;overflow:hidden}
+.cif>div::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,246,230,.07) 50%,transparent 65%);transform:translateX(-110%)}
+.cif.lit>div::after{animation:rake 1.6s cubic-bezier(.5,0,.2,1) forwards}
+.cif.lit>div:nth-child(2)::after{animation-delay:.08s}.cif.lit>div:nth-child(3)::after{animation-delay:.16s}.cif.lit>div:nth-child(4)::after{animation-delay:.24s}.cif.lit>div:nth-child(5)::after{animation-delay:.32s}
+@keyframes rake{to{transform:translateX(110%)}}
+.cif b{display:flex;align-items:baseline;gap:.12em;font-family:var(--h);font-stretch:125%;font-weight:800;font-size:clamp(38px,4.1vw,68px);line-height:.9;white-space:nowrap;letter-spacing:-.03em;color:var(--paper)}
+.cif b small{font-size:.32em;font-weight:700;letter-spacing:0;color:var(--acc);transition:color .6s}
+.cif span{display:block;margin-top:18px;font-size:16px;color:rgba(236,232,225,.72);max-width:22ch}
+.L1{background:var(--stone)}.L2{background:var(--stone2)}.D{background:var(--graph);color:var(--paper)}
+.D .idx{color:rgba(236,232,225,.72)}
+.shead{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.shead>.idx,.shead>.h2{grid-column:1/8}
+.shead>p{grid-column:9/13;grid-row:2;margin-top:0;max-width:42ch;color:#55514c;padding-bottom:8px}
+#preguntas .shead{display:block}
+.D .shead p{color:rgba(236,232,225,.66)}
+.btn{display:inline-grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:var(--paper);color:var(--ink);padding:20px 24px;font-size:18px;font-weight:600;letter-spacing:-.01em;border:0;cursor:pointer;font-family:inherit;transition:background .3s}
+.btn:hover{background:#fff}
+.btn .ar{transition:transform .35s cubic-bezier(.6,0,.2,1)}.btn:hover .ar{transform:translateX(6px)}
+.L1 .btn,.L2 .btn{background:var(--ink);color:var(--paper)}
+.tlink{display:inline-flex;gap:14px;align-items:center;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:3px}
+.ficha{margin-top:26px}
+
+/* aviso de scroll */
+.cue{justify-self:center;display:flex;align-items:center;gap:14px;color:rgba(236,232,225,.78);font-size:15px;transition:opacity .5s}
+.cue i{display:block;width:1px;height:38px;background:rgba(236,232,225,.22);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:0;width:1px;height:14px;background:var(--paper);animation:drip 2.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes drip{0%{transform:translateY(-16px)}70%,100%{transform:translateY(40px)}}
+.cue.gone{opacity:0;pointer-events:none}
+.cue .pf{width:38px;height:6px;color:var(--acc);margin-left:-4px}
+@media (prefers-reduced-motion:reduce){.cue i::after{animation:none;top:12px}}
+
+/* comparativa */
+.cmp{grid-column:1/-1;margin-top:64px;width:100%;border-collapse:collapse}
+.cmp th,.cmp td{text-align:left;padding:20px 24px 20px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp thead th{font-family:var(--m);font-size:15px;font-weight:500;color:#55514c;border-bottom:1px solid var(--ink)}
+.cmp thead th.pd{color:var(--ink)}
+.cmp tbody th{font-family:var(--m);font-size:15px;font-weight:500;color:#55514c;width:22%;padding-top:24px}
+.cmp td{font-size:20px;letter-spacing:-.01em;width:39%}
+.cmp td.old{color:rgba(22,21,20,.45)}
+.cmp td.pd{font-weight:600;color:var(--ink);position:relative}
+
+/* kit */
+.kit{grid-column:1/-1;margin-top:72px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+.kit{column-gap:0}
+.kit>div{padding:22px 22px 0;border-right:1px solid var(--rule);min-width:0}
+.kit>div:last-child{border-right:0}
+.kit>div:first-child{padding-left:0}
+.kit svg{width:100%;height:170px;display:block;margin:6px 0 22px}
+.kit .n{color:var(--mid)}
+.kit h4{font-size:17px;letter-spacing:-.015em;margin-top:2px}
+.kit p{font-size:17px;color:#5d5953;margin-top:6px;max-width:24ch}
+.kitnote{grid-column:1/-1;margin-top:40px;color:var(--mid)}
+
+/* calculadora */
+.calc{grid-column:1/-1;margin-top:64px;display:grid;grid-template-columns:minmax(300px,4fr) 8fr;gap:56px}
+.fields{display:flex;flex-direction:column;gap:30px}
+.fld label{display:block;color:rgba(236,232,225,.72)}
+.fld input{width:100%;background:none;border:0;border-bottom:1px solid rgba(236,232,225,.35);color:var(--paper);font:800 clamp(40px,3.6vw,60px)/1.1 var(--h);font-stretch:125%;letter-spacing:-.02em;padding:6px 0 10px;font-feature-settings:"lnum";outline:none;border-radius:0;-moz-appearance:textfield}
+.fld input::-webkit-inner-spin-button,.fld input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.fld input:focus{border-bottom-color:var(--acc)}
+.fld .u{position:relative}.fld .u::after{content:"m";position:absolute;right:0;bottom:16px;font-family:var(--m);font-size:15px;color:rgba(236,232,225,.72)}
+.ccol{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ccol .sw{border:1px solid rgba(236,232,225,.15)}
+.cnote{font-size:16px;color:rgba(236,232,225,.72);line-height:1.55;max-width:36ch}
+.res{min-width:0}
+.calc>.nums,.calc>.cact{grid-column:1/-1}
+.calc>.nums{grid-template-columns:repeat(6,1fr)}
+.plano{position:relative;background:#1c1b19;border:1px solid var(--ruleD);padding:28px}
+.plano svg{width:100%;height:auto;display:block;max-height:420px}
+.plano .pt{position:absolute;left:28px;top:16px;color:rgba(236,232,225,.72)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ruleD)}
+.nums div{padding:18px 18px 18px 0;border-bottom:1px solid var(--ruleD)}
+.nums b{display:block;font-family:var(--h);font-stretch:125%;font-size:clamp(28px,2.4vw,44px);font-weight:800;letter-spacing:-.02em;font-feature-settings:"lnum";line-height:1.05;margin-bottom:6px}
+.nums span{color:rgba(236,232,225,.72)}
+.cact{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.cact .lbl{color:rgba(236,232,225,.72)}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+
+/* cómo comprar */
+.buy{grid-column:1/-1;margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.buy::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--rule)}
+.buy>div{position:relative;padding-top:42px}
+.buy>div::before{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;background:var(--ink)}
+.buy .n{color:var(--mid)}
+.buy h4{font-size:19px;letter-spacing:-.015em;margin-top:6px}
+.buy p{font-size:17px;color:#5d5953;margin-top:8px;max-width:28ch}
+
+/* profesionales */
+.pros{grid-column:1/-1;margin-top:64px;border-top:1px solid var(--ink)}
+.pros>div{display:grid;grid-template-columns:5fr 7fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.pros h4{font-size:clamp(21px,1.8vw,30px);letter-spacing:-.025em}
+.pros ul{list-style:none;font-size:17px;color:#5d5953}
+.pros ul li+li{margin-top:6px}
+.pros ul li{display:flex;align-items:center;gap:12px}
+.pros ul li::before{content:"";flex:none;width:26px;height:4px;background:var(--mid);-webkit-mask:var(--pf) center/100% 100% no-repeat;mask:var(--pf) center/100% 100% no-repeat}
+.pros .lbl{justify-self:end;color:var(--ink)}
+.procta{grid-column:1/-1;margin-top:44px}
+
+/* preguntas */
+.faq{grid-column:5/13;border-top:1px solid var(--ink)}
+#preguntas .shead{grid-column:1/5}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 24px;gap:20px;padding:24px 0;font-size:clamp(20px,1.6vw,26px);font-weight:500;letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{position:relative;width:16px;height:16px;align-self:center;justify-self:end}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:7.5px;width:16px;height:1px;background:var(--ink);transition:transform .35s cubic-bezier(.6,0,.2,1)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details p{padding:0 48px 26px 0;color:#55514c;max-width:62ch;font-size:17px}
+
+/* contacto */
+#contacto{padding:140px 0 40px}
+#contacto .h2{grid-column:1/7;font-size:clamp(38px,4vw,80px)}
+#contacto .h2 em{font-style:normal;color:inherit}
+#contacto .lead{grid-column:1/6;margin-top:24px;color:rgba(236,232,225,.66);max-width:38ch}
+.form{grid-column:7/13;grid-row:1/4;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:26px}
+.form .full{grid-column:1/-1}
+.form label{display:block;color:rgba(236,232,225,.72);margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;background:none;border:0;border-bottom:1px solid rgba(236,232,225,.3);color:var(--paper);font:500 19px/1.4 var(--f);padding:8px 0 10px;outline:none;border-radius:0;appearance:none;-webkit-appearance:none}
+.form select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ece8e1' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 4px center;padding-right:24px}
+.form select option{color:#161514}
+.form textarea{resize:vertical;min-height:70px}
+.form input:focus,.form select:focus,.form textarea:focus{border-bottom-color:var(--acc)}
+.form .send{grid-column:1/-1;display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.form .send .lbl{color:rgba(236,232,225,.72);max-width:34ch}
+.ctas{grid-column:1/6;margin-top:56px;list-style:none;border-top:1px solid var(--ruleD)}
+.ctas li{border-bottom:1px solid var(--ruleD)}
+.ctas a,.ctas div{display:grid;grid-template-columns:1fr auto;gap:16px;padding:18px 0;font-size:19px;font-weight:500;letter-spacing:-.01em}
+.ctas .lbl{color:rgba(236,232,225,.72);align-self:center}
+.ctas a .ar{transition:transform .35s cubic-bezier(.6,0,.2,1)}
+.ctas a:hover .ar{transform:translateX(6px)}
+footer{margin-top:140px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:24px;color:rgba(236,232,225,.72);border-top:1px solid var(--ruleD);padding-top:28px}
+footer .a{grid-column:1/5}footer .b{grid-column:6/8}footer .c{grid-column:8/10}footer .d{grid-column:10/13}
+footer h5{font:inherit;color:rgba(236,232,225,.85);margin-bottom:10px}
+footer ul{list-style:none;line-height:1.9}
+footer a:hover{color:var(--paper)}
+footer img{height:15px;margin-bottom:16px;opacity:.95}
+footer .e{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--ruleD);padding-top:18px;margin-top:20px}
+
+/* menú móvil */
+.mbtn{display:none;background:none;border:0;color:inherit;font:500 15px var(--f);cursor:pointer;padding:6px 0;border-bottom:1px solid currentColor}
+.menu{position:fixed;inset:0;z-index:60;background:var(--graph);color:var(--paper);padding:90px var(--pad) 40px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu.on{opacity:1;visibility:visible}
+.menu a{font-size:34px;font-weight:600;letter-spacing:-.03em;padding:10px 0;border-bottom:1px solid var(--ruleD)}
+.menu .x{position:absolute;right:var(--pad);top:22px;background:none;border:0;color:var(--paper);font:500 15px var(--f);border-bottom:1px solid currentColor;cursor:pointer}
+.menu .lbl{margin-top:auto;color:rgba(236,232,225,.72)}
+
+/* ---------- modo captura ---------- */
+body.shot .nav{position:absolute}
+@keyframes rise{from{opacity:0;transform:translateY(var(--ry,24px))}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+html.js-ready:not(.shown) .hero h1{--ry:40px;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .1s both}
+html.js-ready:not(.shown) .hero .sub{animation:rise 1s cubic-bezier(.2,.7,.2,1) .35s both}
+html.js-ready:not(.shown) .hero .acts{animation:rise 1s cubic-bezier(.2,.7,.2,1) .55s both}
+html.js-ready:not(.shown) .hero .lede{animation:rise 1s cubic-bezier(.2,.7,.2,1) .45s both}
+html.js-ready:not(.shown) .hero .go{animation:rise 1s cubic-bezier(.2,.7,.2,1) .55s both}
+html.js-ready:not(.shown) .hero .bar{animation:rise 1s cubic-bezier(.2,.7,.2,1) .65s both}
+html.js-ready:not(.shown) .stage{--ry:70px;animation:rise 1.6s cubic-bezier(.16,1,.3,1) both}
+html.js-ready .rv{opacity:1;transform:none}
+html.js-ready .rv.rv-in,html.shown-all .rv{opacity:1;transform:none}
+.notr,.notr *{transition:none !important}
+
+/* ---------- responsive ---------- */
+@media (min-width:2000px){
+  body{font-size:20px}
+  .lbl{font-size:15px}
+  .nav ul,.nav .right{font-size:17px}
+  .nav .logo{height:21px}
+  .hero .copy{max-width:min(900px,40vw)}
+  .hero p.lede{font-size:24px}
+  .hero .go{font-size:20px}
+  .facts b{font-size:18px}
+}
+@media (max-width:900px){
+  body{font-size:17px}
+  .nav{grid-template-columns:1fr auto;padding:20px var(--side)}
+  .nav ul{display:none}
+  .nav .logo{height:14px}
+  .hero{min-height:760px}
+  .hero .copy{top:96px;max-width:none;right:var(--pad)}
+  .hero h1{font-size:clamp(36px,10vw,56px)}
+  .hero p.lede{margin-top:20px;font-size:16px}
+  .hero .go{margin-top:24px}
+  .hero .acts{gap:22px;margin-top:26px}
+  .hero .acts .btn{padding:14px 18px;font-size:16px;gap:18px}
+  .hero .acts .go i{width:32px}
+  .stage{perspective:1000px;perspective-origin:50% 40%}
+  .hero .bar{grid-template-columns:1fr;gap:14px;bottom:20px}
+  .facts{justify-self:start;gap:28px}
+  .facts div:nth-child(3){display:none}
+  .sel .lbl{display:none}
+  .sw{padding:4px 10px 4px 4px;font-size:12px}
+  .hero .anno{display:none}
+  .grid{grid-template-columns:1fr}
+  .grid>*{grid-column:1/-1 !important}
+  #sistema{height:auto;min-height:0}
+  #sistema .in{grid-template-columns:1fr;padding:96px var(--pad) 48px}
+  .draw{height:118vw;order:2}
+  .draw .lab{display:none}
+  .colors{margin-top:36px}
+  .slab .cap{flex-direction:column;gap:4px;right:var(--pad)}
+  .steps li p{max-height:60px;opacity:1;margin-top:4px}
+  .steps li h3{color:var(--ink)}
+  .specs{grid-template-columns:1fr 1fr}
+  .slab{height:70vw}
+  #usos .ph .imgs{height:100vw}
+  #usos .r{margin-top:48px}
+  .uses{margin-top:32px}
+  #usos .r{display:contents}
+  #usos .r>*{grid-column:1/-1}
+  #usos .idx{order:1}#usos .h2{order:2}#usos .uhint{order:3;margin-top:24px}
+  #usos .ph{order:4;margin-top:20px}
+  #usos .uses{order:5;margin-top:24px}
+  .colors li h4{font-size:20px;white-space:nowrap}
+  .colors li{min-height:56px}
+  #sistema .in{padding-top:76px}
+  .menu .x{padding:12px 0 4px;top:12px}
+  .sw{min-height:40px}
+  footer a{display:inline-block;padding:10px 0}
+  .menu{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .mbtn{min-height:44px}
+  .cue{min-height:44px}
+  #waCalc span:first-child{text-wrap:balance}
+  #waCalc{min-height:56px}
+  .hero .acts .go{min-height:44px;display:inline-flex;align-items:center}
+}
+@media (max-width:1200px) and (min-width:901px){
+  .nav ul{gap:22px;font-size:14px}
+  .kit{grid-template-columns:repeat(3,1fr);row-gap:36px}
+  .kit>div:nth-child(3){border-right:0}
+  .calc{grid-template-columns:1fr;gap:44px}
+  .calc>.nums{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .sec,#contacto{padding:96px 0}
+  .shead{display:block}.shead>p{margin-top:22px}
+  .calc>.nums{grid-template-columns:1fr 1fr}
+  .mbtn{display:block;padding:12px 0 4px}
+  .nav .right .wal{display:none}
+  .hero .bar .facts{display:none}
+  .cue{justify-self:start;font-size:14px}
+  .cue i{height:28px}
+  .cmp td{font-size:17px}
+  .cmp tbody th{width:28%}
+  .kit{grid-template-columns:1fr 1fr;row-gap:30px}
+  .kit>div{border-right:0;padding:18px 12px 0 0}
+  .cif{grid-template-columns:1fr 1fr}.cif>div:last-child{grid-column:1/-1}
+  .cif b{font-size:clamp(40px,10vw,60px)}
+  .kit svg{height:120px}
+  .calc{grid-template-columns:1fr;gap:40px}
+  .nums{grid-template-columns:1fr 1fr}
+  .buy{grid-template-columns:1fr;gap:0}
+  .buy::before{left:4px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .buy>div{padding:0 0 30px 34px}
+  .buy>div::before{top:6px}
+  .pros>div{grid-template-columns:1fr;gap:10px}
+  .pros .lbl{justify-self:start}
+  .faq{margin-top:40px}
+  .faq details p{padding-right:0}
+  .form{grid-row:auto;margin-top:48px;grid-template-columns:1fr}
+  .ctas{grid-row:auto}
+  footer{grid-template-columns:1fr 1fr}
+  footer>*{grid-column:auto !important}
+  footer .a,footer .e{grid-column:1/-1 !important}
+}
+@media (max-width:520px){
+  .cmp thead{display:block}
+  .cmp thead tr{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+  .cmp thead th{padding:0 0 12px}
+  .cmp thead th:first-child{display:none}
+  .cmp tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;border-bottom:1px solid var(--rule);padding:16px 0}
+  .cmp tbody th{display:block;grid-column:1/-1;width:auto;padding:0 0 6px;border:0}
+  .cmp td{width:auto;padding:0;border:0;font-size:17px}
+  .kit svg{height:100px}
+  .nums b{font-size:28px}
+}
+header.hero{background:var(--graph)}
+html{background:var(--stone)}
+@media (max-height:600px){.menu{padding-top:64px}.menu a{font-size:24px;padding:6px 0}}
+@media (max-width:420px){.stage{top:56px;bottom:-56px}}
+@media (max-width:360px){.stage{top:120px;bottom:-120px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" aria-label="Permandeck, inicio"><img class="logo w" src="logo/Permandeck-principal-blanco.png" alt="Permandeck"><img class="logo k" src="logo/Permandeck-principal-negro.png" alt=""></a>
+  <ul>
+    <li><a href="#sistema">Sistema</a></li>
+    <li><a href="#material">Material</a></li>
+    <li><a href="#usos">Usos</a></li>
+    <li><a href="#calculadora">Calculadora</a></li>
+    <li><a href="#profesionales">Profesionales</a></li>
+    <li><a href="#preguntas">Preguntas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="right"><a class="wal navbtn" href="#contacto">Pedí presupuesto</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Menú</button></div>
+</nav>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="x" id="mx">Cerrar</button>
+  <a href="#sistema">Sistema</a><a href="#material">Material</a><a href="#usos">Usos</a><a href="#calculadora">Calculadora</a><a href="#profesionales">Profesionales</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+  <span class="lbl">Deck coextruido · Uruguay</span>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="floor"></div>
+    <div class="rig" id="rig"><div class="board b2" id="b2"></div><div class="board" id="b1"></div></div>
+  </div>
+
+  <div class="copy">
+    <h1>Pensada<br>hasta el canto.</h1>
+    <p class="sub">El deck que no se lija ni se barniza.</p>
+    <p class="lede">Deck coextruido para piscinas, terrazas y jardines, sin tornillos a la vista y con todo el sistema incluido.</p>
+    <div class="acts"><a class="btn wal" href="#contacto"><span>Pedí presupuesto</span><span class="ar">→</span></a><a class="go" href="#calculadora">Calculá tu deck <i></i></a></div>
+  </div>
+
+
+  <div class="bar">
+    <div class="sel lbl" role="radiogroup" aria-label="Color">
+      <span class="lbl">Material</span>
+      <button class="sw" data-c="teca"><span class="c" style="background-image:url(img/tex-teca.jpg)"></span>Teca</button>
+      <button class="sw" data-c="antiguo"><span class="c" style="background-image:url(img/tex-gris-antiguo.jpg)"></span>Gris antiguo</button>
+      <button class="sw on" data-c="plata"><span class="c" style="background-image:url(img/tex-gris-plata.jpg)"></span>Gris plata</button>
+    </div>
+    <a class="cue" id="cue" href="#sistema"><i aria-hidden="true"></i><span class="pf" aria-hidden="true"></span>Bajá para ver cómo se arma</a>
+    <div class="facts lbl">
+      <div>Tabla<b class="num">14,8 × 2,3 cm</b></div>
+      <div>Largo<b class="num">2,9 m</b></div>
+      <div>Fijación<b>Clip oculto</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= SISTEMA ================= -->
+<section id="sistema">
+  <div class="in">
+    <div class="txt">
+      <div>
+        <div class="idx lbl">El sistema</div>
+        <h2 class="h2" style="margin-top:26px">Cinco piezas.<br>Una sola compra.</h2>
+        <p class="lede">Todo lo que va debajo de la tabla viene con ella. Se arma de abajo hacia arriba, sin herrajes sueltos.</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li data-i="0"><span class="n lbl">01</span><div><h3>Soportes regulables</h3><p>Nivelan el deck sobre la base que ya tenés.</p></div></li>
+        <li data-i="1"><span class="n lbl">02</span><div><h3>Tirante de aluminio</h3><p>La estructura, cada 35 cm. No se pudre.</p></div></li>
+        <li data-i="2"><span class="n lbl">03</span><div><h3>Clip oculto con tornillo</h3><p>Sujeta cada tabla desde abajo. Sin tornillos a la vista.</p></div></li>
+        <li data-i="3"><span class="n lbl">04</span><div><h3>Tabla hueca de 14,8 cm</h3><p>2,9 m de largo. No se lija ni se barniza.</p></div></li>
+        <li data-i="4"><span class="n lbl">05</span><div><h3>Perfil de borde y tapas</h3><p>Cierran los cantos para un remate limpio.</p></div></li>
+      </ol>
+    </div>
+    <div class="draw" id="draw">
+      
+      <svg id="iso" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MATERIAL ================= -->
+<section id="material">
+  <div class="wrap grid">
+    <div class="head">
+      <div class="idx lbl">Material y colores</div>
+      <h2 class="h2" style="margin-top:26px">Tres colores.<br>La misma piel.</h2>
+      <p>Una capa exterior coextruida envuelve el núcleo de la tabla. Es la que pisás, la que recibe el sol y el agua, y la que no pide lija ni barniz.</p>
+    </div>
+    <ul class="colors" id="colors">
+      <li data-c="teca"><span class="chip" style="background-image:url(img/tex-teca.jpg)"></span><h4>Teca</h4><span class="lbl">Color de referencia</span></li>
+      <li data-c="antiguo"><span class="chip" style="background-image:url(img/tex-gris-antiguo.jpg)"></span><h4>Gris antiguo</h4><span class="lbl">Color de referencia</span></li>
+      <li data-c="plata" class="on"><span class="chip" style="background-image:url(img/tex-gris-plata.jpg)"></span><h4>Gris plata</h4><span class="lbl">Color de referencia</span></li>
+    </ul>
+    <div class="slab" id="slab">
+      <div class="swipe" id="swipe"></div>
+      <div class="grain"></div><div class="shade"></div>
+      <div class="cap lbl"><span id="slabcap">Gris plata</span><span>Tablas de 14,8 cm, separadas 5 mm</span></div>
+    </div>
+    <div class="profile">
+      <svg id="prof" viewBox="-14 -16 192 56"></svg>
+      <span class="lbl">Así es la tabla por dentro</span>
+      <a class="tlink ficha" href="Permandeck-ficha-tecnica.pdf" target="_blank" rel="noopener">Descargar la ficha técnica (PDF) <span aria-hidden="true">↗</span></a>
+    </div>
+    <dl class="specs lbl">
+      <div><dt>Material</dt><dd>WPC coextruido. No es madera.</dd></div>
+      <div><dt>Sección</dt><dd class="num">14,8 × 2,3 cm, hueca</dd></div>
+      <div><dt>Largo</dt><dd class="num">2,9 m</dd></div>
+      <div><dt>Estructura</dt><dd>Tirante de aluminio cada 35 cm</dd></div>
+      <div><dt>Fijación</dt><dd>Clip oculto con tornillo</dd></div>
+      <div><dt>Mantenimiento</dt><dd>No se lija ni se barniza</dd></div>
+    </dl>
+  </div>
+ </section>
+
+<!-- ================= CIFRAS ================= -->
+<section id="cifras" class="D" aria-label="La tabla en cifras">
+  <div class="cif">
+    <div><b>2,9<small>m</small></b><span>de largo cada tabla</span></div>
+    <div><b>14,8<small>cm</small></b><span>de ancho, hueca por dentro</span></div>
+    <div><b>5<small>mm</small></b><span>de junta entre tablas</span></div>
+    <div><b>0</b><span>tornillos a la vista</span></div>
+    <div><b>5</b><span>piezas en un solo pedido</span></div>
+  </div>
+</section>
+
+<!-- ================= USOS ================= -->
+<section id="usos">
+  <div class="wrap grid">
+    <figure class="ph" id="ph">
+      <div class="imgs">
+        <img class="on" data-u="0" src="img/amb-borde.jpg" alt="Deck gris plata en el borde de una piscina">
+        <img data-u="1" src="img/amb-terraza.jpg" alt="Deck en una terraza frente a los médanos">
+        <img data-u="2" src="img/amb-jardin.jpg" alt="Deck en un jardín">
+        <img data-u="3" src="img/amb-complejo.jpg" alt="Deck en un complejo con piscina">
+      </div>
+      <figcaption class="cap lbl"><span id="phcap">Piscinas</span><span>Imagen ilustrativa, color referencial</span></figcaption>
+    </figure>
+    <div class="r">
+      <div class="idx lbl">Usos</div>
+      <h2 class="h2" style="margin-top:26px">Hecho para<br>estar afuera.</h2>
+      <p class="uhint lbl">Elegí un uso para ver su foto</p>
+      <ul class="uses" id="uses">
+        <li class="on" data-u="0"><span class="n lbl">01</span><span class="go2" aria-hidden="true">→</span><div><h4>Piscinas</h4><p>Bordes y solariums que se pisan descalzos.</p></div></li>
+        <li data-u="1"><span class="n lbl">02</span><span class="go2" aria-hidden="true">→</span><div><h4>Terrazas</h4><p>Sobre la losa existente, con soportes regulables.</p></div></li>
+        <li data-u="2"><span class="n lbl">03</span><span class="go2" aria-hidden="true">→</span><div><h4>Jardines</h4><p>Decks y caminos separados del suelo.</p></div></li>
+        <li data-u="3"><span class="n lbl">04</span><span class="go2" aria-hidden="true">→</span><div><h4>Hoteles y complejos</h4><p>Grandes superficies, un solo lugar de compra. Consultanos las condiciones.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARATIVA ================= -->
+<section id="comparativa" class="sec L2" data-tone="light">
+  <div class="wrap grid">
+    <div class="shead">
+      <div class="idx lbl">Madera o Permandeck</div>
+      <h2 class="h2" style="margin-top:26px">Lo que deja<br>de ser trabajo.</h2>
+      <p>Comparado con un deck de madera común, en lo que importa después del primer verano.</p>
+    </div>
+    <table class="cmp">
+      <thead><tr><th></th><th>Deck de madera</th><th class="pd">Permandeck</th></tr></thead>
+      <tbody>
+        <tr><th>Lijar y barnizar</th><td class="old" data-k="Madera">Sí, para que dure</td><td class="pd" data-k="Permandeck">No hace falta</td></tr>
+        <tr><th>Tornillos</th><td class="old" data-k="Madera">Suelen verse arriba</td><td class="pd" data-k="Permandeck">Ocultos, con clip</td></tr>
+        <tr><th>Astillas</th><td class="old" data-k="Madera">Puede astillarse</td><td class="pd" data-k="Permandeck">Menos propenso a astillarse</td></tr>
+        <tr><th>Color</th><td class="old" data-k="Madera">Cambia de tabla a tabla</td><td class="pd" data-k="Permandeck">Parejo en todo el deck</td></tr>
+        <tr><th>Estructura</th><td class="old" data-k="Madera">Tirantes de madera</td><td class="pd" data-k="Permandeck">Tirante de aluminio</td></tr>
+        <tr><th>Limpieza</th><td class="old" data-k="Madera">Productos y aceites</td><td class="pd" data-k="Permandeck">Agua y jabón</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= KIT ================= -->
+<section id="kit" class="sec L1" data-tone="light">
+  <div class="wrap grid">
+    <div class="shead">
+      <div class="idx lbl">Qué incluye</div>
+      <h2 class="h2" style="margin-top:26px">Del piso<br>a la superficie.</h2>
+      <p>Todo lo que lleva el deck, de un solo lugar. No tenés que salir a buscar herrajes ni piezas sueltas.</p>
+    </div>
+    <div class="kit" id="kitg">
+      <div><svg data-k="0"></svg><span class="n lbl">01</span><h4>Soportes</h4><p>Regulan la altura y dejan todo a nivel.</p></div>
+      <div><svg data-k="1"></svg><span class="n lbl">02</span><h4>Tirante</h4><p>Aluminio: la estructura que no se pudre.</p></div>
+      <div><svg data-k="2"></svg><span class="n lbl">03</span><h4>Clips y tornillos</h4><p>Fijan las tablas sin que se vea nada.</p></div>
+      <div><svg data-k="3"></svg><span class="n lbl">04</span><h4>Tablas</h4><p>Coextruidas, de 2,9 m, en tres colores.</p></div>
+      <div><svg data-k="4"></svg><span class="n lbl">05</span><h4>Perfil de borde</h4><p>Cierra los costados con una terminación prolija.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALCULADORA ================= -->
+<section id="calculadora" class="sec D">
+  <div class="wrap grid">
+    <div class="shead">
+      <div class="idx lbl">Calculadora</div>
+      <h2 class="h2" style="margin-top:26px">¿Cuánto material<br>necesitás?</h2>
+      <p>Poné el largo y el ancho. Te dibujamos el deck a escala y te decimos todo lo que lleva.</p>
+    </div>
+    <div class="calc">
+      <div class="fields">
+        <div class="fld"><label class="lbl" for="la">Largo</label><div class="u"><input id="la" type="number" inputmode="decimal" min="0" max="200" step="0.1" value="6"></div></div>
+        <div class="fld"><label class="lbl" for="an">Ancho</label><div class="u"><input id="an" type="number" inputmode="decimal" min="0" max="200" step="0.1" value="4"></div></div>
+        <div class="fld"><span class="lbl" style="color:rgba(236,232,225,.72)">Color</span>
+          <div class="ccol lbl" role="radiogroup" aria-label="Color del deck">
+            <button class="sw" data-c="teca"><span class="c" style="background-image:url(img/tex-teca.jpg)"></span>Teca</button>
+            <button class="sw" data-c="antiguo"><span class="c" style="background-image:url(img/tex-gris-antiguo.jpg)"></span>Gris antiguo</button>
+            <button class="sw on" data-c="plata"><span class="c" style="background-image:url(img/tex-gris-plata.jpg)"></span>Gris plata</button>
+          </div>
+        </div>
+        <p class="cnote">Calculado con tablas de 2,9 m, tirante cada 35 cm y entre 5 y 7 % extra por cortes. Es una estimación: el material exacto te lo confirmamos con tus medidas.</p>
+      </div>
+      <div class="res">
+        <div class="plano"><span class="pt lbl" id="pt">Vista de arriba, a escala</span><svg id="plano" viewBox="0 0 800 420" role="img" aria-label="Plano del deck a escala"></svg></div>
+      </div>
+        <div class="nums lbl">
+          <div><b id="rm2">24 m²</b><span>Superficie</span></div>
+          <div><b id="rt">58</b><span>Tablas de 2,9 m</span></div>
+          <div><b id="rr">72 m</b><span>Tirante de aluminio</span></div>
+          <div><b id="rc">479</b><span>Clips ocultos con tornillo</span></div>
+          <div><b id="rs">144</b><span>Soportes regulables</span></div>
+          <div><b id="rb">20 m</b><span>Perfil de borde</span></div>
+        </div>
+        <div class="cact"><a class="btn" id="waCalc" href="#" target="_blank" rel="noopener"><span>Pedí el presupuesto de este kit</span><span class="ar">→</span></a><span class="lbl">Se abre WhatsApp con las cantidades ya escritas.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÓMO COMPRAR ================= -->
+<section id="comprar" class="sec L2" data-tone="light">
+  <div class="wrap grid">
+    <div class="shead">
+      <div class="idx lbl">Cómo comprar</div>
+      <h2 class="h2" style="margin-top:26px">Cuatro pasos,<br>sin vueltas.</h2>
+    </div>
+    <div class="buy">
+      <div><span class="n lbl">01</span><h4>Mandanos las medidas</h4><p>Largo, ancho y una foto del lugar, por WhatsApp.</p></div>
+      <div><span class="n lbl">02</span><h4>Recibí el presupuesto</h4><p>Con todo el material del sistema incluido.</p></div>
+      <div><span class="n lbl">03</span><h4>Elegí el color</h4><p>Consultanos por muestras para verlo al sol antes de decidir.</p></div>
+      <div><span class="n lbl">04</span><h4>Coordinamos la entrega</h4><p>Acordamos con vos cómo y cuándo te llega.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROFESIONALES ================= -->
+<section id="profesionales" class="sec L1" data-tone="light">
+  <div class="wrap grid">
+    <div class="shead">
+      <div class="idx lbl">Profesionales</div>
+      <h2 class="h2" style="margin-top:26px">Para quienes<br>arman decks seguido.</h2>
+      <p>Instaladores, arquitectos y comercios: todo el sistema en una sola compra y la ficha técnica para tus clientes.</p>
+    </div>
+    <div class="pros">
+      <div><h4>Instaladores y carpinteros</h4><ul><li>Sistema completo en una sola compra</li><li>Ficha técnica para tus clientes</li></ul></div>
+      <div><h4>Piscineros, arquitectos y paisajistas</h4><ul><li>Ficha técnica para tus proyectos</li><li>Cálculo de material por obra</li><li>Cotización por volumen</li></ul></div>
+      <div><h4>Barracas y ferreterías</h4><ul><li>Ficha técnica en PDF</li><li>Reposición con stock local</li></ul></div>
+    </div>
+    <div class="procta"><a class="btn" id="waPro" href="#" target="_blank" rel="noopener"><span>Consultanos las condiciones</span><span class="ar">→</span></a></div>
+  </div>
+</section>
+
+<!-- ================= PREGUNTAS ================= -->
+<section id="preguntas" class="sec L2" data-tone="light">
+  <div class="wrap grid">
+    <div class="shead">
+      <div class="idx lbl">Preguntas frecuentes</div>
+      <h2 class="h2" style="margin-top:26px">Preguntas<br>frecuentes.</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>¿Se calienta al sol?<i></i></summary><p>Todo piso al sol se calienta. Por eso trabajamos con colores claros, que suelen calentarse menos que los oscuros. Al lado de la piscina recomendamos gris plata o gris antiguo.</p></details>
+      <details><summary>¿Resbala cuando está mojado?<i></i></summary><p>Las tablas tienen la superficie con veta, no lisa. Igual, como en cualquier borde de piscina, conviene no correr.</p></details>
+      <details><summary>¿Se puede poner sobre tierra o pasto?<i></i></summary><p>Sí. Se hace una base firme (piedra partida o contrapiso), se pone tela antimaleza y encima van los soportes regulables con el tirante.</p></details>
+      <details><summary>¿Lo colocan ustedes?<i></i></summary><p>Te vendemos el sistema completo. Lo podés colocar vos o con un instalador; si no tenés uno, preguntanos.</p></details>
+      <details><summary>¿Cuánto cuesta?<i></i></summary><p>Depende de los metros y del color. Usá la calculadora y escribinos: te mandamos el presupuesto con todo el material incluido.</p></details>
+      <details><summary>¿Qué mantenimiento necesita?<i></i></summary><p>Barrerlo y, de vez en cuando, lavarlo con agua y jabón. No se lija, no se barniza y no se aceita.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto" class="D">
+  <div class="wrap grid">
+    <h2 class="h2">Pedí tu<br><em>presupuesto.</em></h2>
+    <p class="lead">Dejanos las medidas y cómo te ubicamos. Te respondemos con el material y el presupuesto.</p>
+    <form class="form" id="form">
+      <div><label class="lbl" for="fn">Nombre</label><input id="fn" required autocomplete="name"></div>
+      <div><label class="lbl" for="ft">Teléfono</label><input id="ft" type="tel" required autocomplete="tel" pattern="[0-9+ ()-]{8,}" title="Al menos 8 números"></div>
+      <div><label class="lbl" for="fz">Ciudad o zona</label><input id="fz"></div>
+      <div><label class="lbl" for="fm">Metros cuadrados (aprox.)</label><input id="fm" type="number" inputmode="decimal" min="0"></div>
+      <div><label class="lbl" for="fu">Dónde va</label><select id="fu"><option>Piscina</option><option>Terraza o balcón</option><option>Jardín</option><option>Complejo u hotel</option><option>Otro</option></select></div>
+      <div><label class="lbl" for="fc">Color</label><select id="fc"><option>Todavía no sé</option><option>Teca</option><option>Gris antiguo</option><option>Gris plata</option></select></div>
+      <div class="full"><label class="lbl" for="fx">Algo más que quieras contarnos</label><textarea id="fx" rows="2"></textarea></div>
+      <div class="send"><button class="btn" type="submit"><span>Enviar consulta</span><span class="ar">→</span></button><span class="lbl">Se abre WhatsApp con tu consulta ya escrita; solo tenés que tocar enviar.</span></div>
+    </form>
+    <ul class="ctas">
+      <li><a class="wal" href="#" target="_blank" rel="noopener"><span>Escribinos por WhatsApp</span><span class="ar">→</span></a></li>
+      <li><a href="Permandeck-ficha-tecnica.pdf" target="_blank" rel="noopener"><span>Ficha técnica</span><span class="lbl">PDF ↗</span></a></li>
+      <li><div><span>Muestras</span><span class="lbl">Consultanos</span></div></li>
+      <li><div><span>Depósito</span><span class="lbl">Ruta 8, km 32</span></div></li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <footer>
+      <div class="a"><img src="logo/Permandeck-principal-blanco.png" alt="Permandeck"><br>Deck coextruido con clip oculto y tirante de aluminio.</div>
+      <div class="b"><h5>Producto</h5><ul><li><a href="#sistema">El sistema</a></li><li><a href="#material">Material y colores</a></li><li><a href="#kit">Qué incluye</a></li><li><a href="#calculadora">Calculadora</a></li></ul></div>
+      <div class="c"><h5>Clientes</h5><ul><li><a href="#comprar">Cómo comprar</a></li><li><a href="#profesionales">Profesionales</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="Permandeck-ficha-tecnica.pdf" target="_blank" rel="noopener">Ficha técnica (PDF)</a></li></ul></div>
+      <div class="d"><h5>Contacto</h5><ul><li><a href="#contacto">Formulario de consulta</a></li><li><a class="wal" href="#" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+      <div class="e"><span>© 2026 Permandeck</span><span>Imágenes y texturas ilustrativas; el color puede variar.</span></div>
+    </footer>
+  </div>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(()=>{
+const Q=new URLSearchParams(location.search), SID=Q.get('s'), SHOT=SID?99:(Q.has('shot')?+Q.get('shot'):-1);
+const WA='59893682685';
+const msg=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+if(SHOT>=0)document.body.classList.add('shot');
+
+/* ===== colores ===== */
+const COL={
+  teca:   {name:'Teca',        cap:'#8f6a48', core:'#4f3a29', acc:'#c79a6c', base:[146,107,72],  line:[92,60,36],  seed:11},
+  antiguo:{name:'Gris antiguo',cap:'#968b80', core:'#5d554e', acc:'#c4b8aa', base:[156,145,133], line:[110,100,90],seed:23},
+  plata:  {name:'Gris plata',  cap:'#8d8b8b', core:'#57585a', acc:'#c0c1c4', base:[148,147,148], line:[104,104,108],seed:37}
+};
+let cur=Q.get('c')||'plata';
+
+/* ===== textura procedural de coextruido ===== */
+function hash(ix,iy,s){let h=Math.imul(ix,374761393)+Math.imul(iy,668265263)+Math.imul(s,1442695041)|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967295}
+function noise(x,y,s,P){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+  const y0=P?((iy%P)+P)%P:iy,y1=P?(((iy+1)%P)+P)%P:iy+1;
+  const a=hash(ix,y0,s),b=hash(ix+1,y0,s),c=hash(ix,y1,s),d=hash(ix+1,y1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function texture(k,w=440,h=1760){
+  const C=COL[k],s=C.seed,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const ctx=cv.getContext('2d'),im=ctx.createImageData(w,h),D=im.data,H=new Float32Array(w+1),L=new Float32Array(w+1);
+  for(let y=0;y<h;y++){
+    for(let x=0;x<=w;x++){
+      const Y=y/h,u=x+7*noise(x*.006,Y*2,s,2)+1.5*noise(x*.03,Y*9,s+1,9);
+      const t=.62*noise(u*.05,Y*2,s+2,2)+.3*noise(u*.2,Y*9,s+3,9)+.08*noise(u*.7,Y*53,s+4,53);
+      const d=Math.abs(.7*noise(u*.07,Y*2,s+5,2)+.3*noise(u*.16,Y*5,s+8,5)-.5);
+      L[x]=d<.028?1-d/.028:0; H[x]=t-.15*L[x];
+    }
+    for(let x=0;x<w;x++){
+      const sh=(H[x+1]-H[x])*1.5, big=noise(x*.004,y/h,s+6,1)-.5, sp=0;
+      const lum=.95+.12*(H[x]-.5)+.06*big+sh+(hash(x,y,s+9)-.5)*.035, li=L[x]*.25;
+      const i=(y*w+x)*4;
+      for(let c=0;c<3;c++){const v=(C.base[c]*(1-li)+C.line[c]*li)*lum;D[i+c]=v<0?0:v>255?255:v}
+      D[i+3]=255;
+    }
+  }
+  ctx.putImageData(im,0,0);return cv;
+}
+const TEX={},TEXH={};
+function ensure(k){if(TEX[k])return;const cv=texture(k);TEX[k]=cv.toDataURL('image/jpeg',.9);
+  const r=document.createElement('canvas');r.width=cv.height;r.height=cv.width;const c=r.getContext('2d');c.translate(r.width,0);c.rotate(Math.PI/2);c.drawImage(cv,0,0);TEXH[k]=r.toDataURL('image/jpeg',.9)}
+
+/* ===== perfil de la tabla (mm) ===== */
+const PR={w:148,h:23};
+const OUT='M1.6,0 H146.4 Q148,0 148,1.6 V7.4 H144.6 V14.6 H148 V23 H0 V14.6 H3.4 V7.4 H0 V1.6 Q0,0 1.6,0 Z';
+const CELLS=(()=>{const a=[],x0=6.4,x1=141.6,n=9,wb=2.8,cw=(x1-x0-(n-1)*wb)/n;for(let i=0;i<n;i++)a.push([x0+i*(cw+wb),4.3,cw,14.4]);return a})();
+function endSVG(id){
+  return `<svg viewBox="0 0 148 23" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".75" stop-color="#121110"/><stop offset="1" stop-color="#2a2825"/></linearGradient>
+    <linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+    <filter id="${id}n" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <path d="${OUT}" fill="var(--cap)"/>
+  <path d="${OUT}" transform="translate(1.1 1.0) scale(${(148-2.2)/148} ${(23-2)/23})" fill="var(--core)"/>
+  <path d="${OUT}" transform="translate(1.1 1.0) scale(${(148-2.2)/148} ${(23-2)/23})" fill="#000" filter="url(#${id}n)" opacity=".7"/>
+  ${CELLS.map(c=>`<rect x="${c[0]}" y="${c[1]}" width="${c[2]}" height="${c[3]}" rx="2.4" fill="url(#${id}h)"/><path d="M${c[0]+2.2},${c[1]+c[3]-.25} H${c[0]+c[2]-2.2}" stroke="rgba(255,250,240,.18)" stroke-width=".35"/>`).join('')}
+  <path d="${OUT}" fill="url(#${id}l)"/>
+  <path d="M1.6,.25 H146.4" stroke="rgba(255,250,240,.55)" stroke-width=".5"/>
+  </svg>`;
+}
+function buildBoard(el,id){
+  el.innerHTML=`<div class="face top"><div class="tx" data-k="teca"></div><div class="tx" data-k="antiguo"></div><div class="tx" data-k="plata"></div><div class="lit"></div><div class="sheen"></div></div>
+  <div class="face side"></div><div class="face end">${endSVG(id)}</div>`;
+}
+const b1=document.getElementById('b1'),b2=document.getElementById('b2');
+buildBoard(b1,'e1');buildBoard(b2,'e2');
+
+/* ===== layout del héroe ===== */
+const stage=document.getElementById('stage');
+function layout(){
+  const W=innerWidth,H=Math.max(innerHeight,680),m=W<900;
+  let s,bx,by;
+  if(m){s=Math.min(W/760*.92,.62);bx=W*.5-380;by=H*.70-59}
+  else{const pad=Math.min(72,Math.max(20,W*.042)),side=Math.max(pad,(W-1680)/2+pad),cw=W-2*side;s=Math.min(cw/1320,H/900)*1.02;bx=side+cw*.59-380;by=H*.64-59}
+  stage.style.setProperty('--s',s);const rig=document.getElementById('rig');
+  rig.style.setProperty('--bx',bx+'px');rig.style.setProperty('--by',by+'px');
+  stage.querySelector('.floor').style.cssText=`left:${bx-170}px;top:${by+20}px`;
+
+}
+
+/* ===== isométrico del sistema ===== */
+const cc=Math.cos(Math.PI/6),ss=.5,f=v=>v.toFixed(3);
+const P=(x,y,z)=>[(x-y)*cc,(x+y)*ss-z];
+let BB=[1e9,1e9,-1e9,-1e9];
+const pg=(pts,fill,ex='')=>{const q=pts.map(p=>P(...p));q.forEach(([a,b])=>{BB[0]=Math.min(BB[0],a);BB[1]=Math.min(BB[1],b);BB[2]=Math.max(BB[2],a);BB[3]=Math.max(BB[3],b)});
+  return `<polygon points="${q.map(p=>p.map(f).join(',')).join(' ')}" fill="${fill}" stroke="#1d1b19" stroke-opacity=".55" stroke-width=".018" stroke-linejoin="round" ${ex}/>`};
+function box(x,y,z,L,W,H,c){return pg([[x,y+W,z],[x+L,y+W,z],[x+L,y+W,z+H],[x,y+W,z+H]],c[1])+pg([[x+L,y,z],[x+L,y+W,z],[x+L,y+W,z+H],[x+L,y,z+H]],c[2])+pg([[x,y,z+H],[x+L,y,z+H],[x+L,y+W,z+H],[x,y+W,z+H]],c[0])}
+const ALU=['#eceae6','#c9c7c2','#b3b1ac'],PED=['#4a4744','#353230','#2a2826'],CLP=['#252321','#171615','#100f0e'];
+const EXP=[0,1.5,2.9,4.2,4.2],EXX=[0,0,0,0,0]; // despiece: subida (z) y corrimiento (x)
+function iso(){
+  BB=[1e9,1e9,-1e9,-1e9];
+  const Lx=11.2,n=5,bw=1.48,g=.08,bh=.23,Wy=n*bw+(n-1)*g,rx=[.5,4.0,7.5,10.5],rw=.4,rh=.3,ph=.9;
+  const zR=ph,zC=ph+rh,zB=ph+rh;
+  let L=['','','','',''];
+  rx.forEach(x=>[.7,Wy/2,Wy-.7].forEach(y=>{L[0]+=box(x-.25,y-.4,0,.9,.8,.08,PED)+box(x+.08,y-.12,.08,.24,.24,ph-.16,PED)+box(x-.12,y-.32,ph-.08,.64,.64,.08,PED)}));
+  rx.forEach(x=>{L[1]+=box(x,-.25,zR,rw,Wy+.5,rh,ALU)});
+  const SCR=['#b9b7b2','#8f8d89','#77756f'];for(let i=1;i<n;i++){const yg=i*bw+(i-1)*g-g;rx.forEach(x=>{L[2]+=box(x+.06,yg-.18,zC,.28,g+.36,.025,CLP)+box(x+.06,yg,zC+.025,.28,g,.105,CLP)+box(x+.06,yg-.11,zC+.13,.28,g+.22,.025,CLP)+box(x+.16,yg+g/2-.035,zC+.155,.07,.07,.012,SCR)})}
+  const k=COL[cur],T=[k.cap,shade(k.cap,-.16),shade(k.cap,-.3)],gl=shade(k.cap,-.12);
+  for(let i=0;i<n;i++){const y=i*(bw+g);
+    L[3]+=box(0,y,zB,Lx,bw,bh,T);
+    for(let j=1;j<9;j++){const yy=y+bw*(j/9)+(Math.sin(i*7+j*3)*.05),a=P(.15,yy,zB+bh),b=P(Lx-.1,yy,zB+bh);
+      L[3]+=`<path d="M${f(a[0])},${f(a[1])} L${f(b[0])},${f(b[1])}" stroke="${gl}" stroke-width="${j%3?'.01':'.016'}" opacity=".7"/>`}
+    CELLS.forEach(c=>{const y0=y+c[0]/148*bw,y1=y+(c[0]+c[2])/148*bw,z0=zB+bh-(c[1]+c[3])/23*bh,z1=zB+bh-c[1]/23*bh;
+      L[3]+=pg([[Lx,y0,z0],[Lx,y1,z0],[Lx,y1,z1],[Lx,y0,z1]],'#151312','stroke-width=".004"')});
+  }
+  // perfil de borde: chapa que cierra los cantos de las tablas
+  L[4]+=box(Lx+.02,-.03,zR+.05,.07,Wy+.06,rh+bh-.05+.01,[T[0],T[2],T[2]]);
+  const lab=[['Soportes regulables','altura ajustable',[rx[3]+.2,.58,.45]],
+             ['Tirante de aluminio','cada 35 cm',[rx[3]+rw,-.25,zR+rh/2]],
+             ['Clip oculto + tornillo','bajo cada junta',[rx[3]+.36,bw-.1,zC+.1]],
+             ['Tabla hueca','14,8 × 2,3 cm · 2,9 m de largo',[Lx,bw*1.5+g,zB+bh/2]],
+             ['Perfil de borde y tapas','remata los cantos',[Lx+.08,bw*3.2,zB]]];
+  const XL=BB[2]+EXX[4]*cc+1.1;
+  // posiciones finales (despiece) de cada etiqueta y separación mínima
+  const pos=lab.map((l,i)=>{const [a,b]=P(...l[2]);return {i,a:a+EXX[i]*cc,b:b+EXX[i]*ss-EXP[i]}});
+  const ord=[...pos].sort((p,q)=>p.b-q.b);const gap=1.15;let prev=-1e9;ord.forEach(p=>{p.ly=Math.max(p.b,prev+gap);prev=p.ly});
+  const svg=document.getElementById('iso');let out='';
+  pos.forEach(p=>{const i=p.i,dx=EXX[i]*cc,dy=EXX[i]*ss-EXP[i],ax=p.a-dx,ay=p.b-dy,ly=p.ly-dy,xl=XL-dx,ex=xl-.7;
+    out+=`<g class="ly" id="ly${i}" data-e="${EXP[i]}" data-x="${EXX[i]}"><g class="pc">${L[i]}</g>
+     <g class="lab" opacity="0"><circle cx="${f(ax)}" cy="${f(ay)}" r=".065" fill="#161514"/><path d="M${f(ax)},${f(ay)} L${f(ex-.3)},${f(ay)} L${f(ex)},${f(ly)} L${f(xl-.15)},${f(ly)}" fill="none" stroke="#161514" stroke-width=".014"/>
+     <text x="${f(xl)}" y="${f(ly+.02)}" font-size=".36" font-weight="500" fill="#161514"><tspan fill="#8b867f">${String(i+1).padStart(2,'0')}</tspan>  ${lab[i][0]}</text>
+     <text x="${f(xl)}" y="${f(ly+.4)}" font-size=".3" fill="#77726b">${lab[i][1]}</text></g></g>`});
+  const sh=`<ellipse cx="${f(P(Lx/2,Wy/2,0)[0])}" cy="${f(P(Lx/2,Wy/2,0)[1]+.2)}" rx="9" ry="3.2" fill="url(#gsh)"/>`;
+  const top=BB[1]-EXP[3]-.5, R=innerWidth<=900?BB[2]+.4:XL+6.2, vb=[BB[0]-.3,top,R-(BB[0]-.3),(BB[3]+.6)-top];
+  svg.setAttribute('viewBox',vb.map(f).join(' '));
+  svg.innerHTML=`<defs><radialGradient id="gsh"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>${sh}${out}`;
+}
+function shade(hex,a){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=v=>Math.round(a<0?v*(1+a):v+(255-v)*a);return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+
+/* ===== sección material: tablas grandes ===== */
+const slab=document.getElementById('slab');
+function rowsHTML(k){let h='';const n=3,g=5/148*100/ (n+ (n-1)*5/148) ,hh=(100-(n-1)*g)/n;
+  for(let i=0;i<n;i++)h+=`<div class="row" style="top:${(i*(hh+g)).toFixed(3)}%;height:${hh.toFixed(3)}%;background-image:url(${TEXH[k]});background-size:auto 100%;background-position:${-i*733}px 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -3px 4px rgba(0,0,0,.28)"></div>`;return h}
+function buildSlab(){slab.querySelectorAll('.row').forEach(r=>r.remove());slab.insertAdjacentHTML('afterbegin',rowsHTML(cur))}
+/* ===== perfil técnico ===== */
+function profile(){
+  const s=document.getElementById('prof');
+  s.innerHTML=`<defs><pattern id="hat" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 V1.6" stroke="#161514" stroke-width=".22"/></pattern></defs>
+  <path d="${OUT}" fill="url(#hat)" stroke="#161514" stroke-width=".35"/>
+  ${CELLS.map(c=>`<rect x="${c[0]}" y="${c[1]}" width="${c[2]}" height="${c[3]}" rx="2.4" fill="#f1efeb" stroke="#161514" stroke-width=".3"/>`).join('')}
+  <g stroke="#161514" stroke-width=".22" fill="none">
+   <path d="M0,-2 V-11 M148,-2 V-11 M-1,-8 H149"/><path d="M1.4,-9.4 L-1.4,-6.6 M149.4,-9.4 L146.6,-6.6"/>
+   <path d="M150,0 H159 M150,23 H159 M156,-1 V24"/><path d="M154.6,1.4 L157.4,-1.4 M154.6,24.4 L157.4,21.6"/>
+  </g>
+  <rect x="61" y="-10.6" width="26" height="5" fill="#f1efeb"/>
+  <text x="74" y="-6.9" font-size="3.6" text-anchor="middle" font-family="Schibsted Grotesk" fill="#161514">14,8 cm</text>
+  <text x="160.5" y="12.8" font-size="3.6" font-family="Schibsted Grotesk" fill="#161514">2,3 cm</text>
+  <path d="M74,23 V34" stroke="#161514" stroke-width=".22" stroke-dasharray="2 1 .4 1"/>
+  <text x="0" y="31" font-size="3" font-family="Schibsted Grotesk" fill="#6b665f">Capa exterior</text><path d="M14,27.5 L20,21" stroke="#77726b" stroke-width=".2"/>
+  <text x="104" y="31" font-size="3" font-family="Schibsted Grotesk" fill="#6b665f">Hueco interior</text><path d="M110,27.5 L106,18" stroke="#77726b" stroke-width=".2"/>`;
+}
+
+/* ===== cambio de color ===== */
+function setColor(k,first){
+  ensure(k);cur=k;const C=COL[k],R=document.documentElement.style;
+  R.setProperty('--cap',C.cap);R.setProperty('--core',C.core);R.setProperty('--acc',C.acc);
+  document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.c===k));
+  document.querySelectorAll('#colors li').forEach(b=>b.classList.toggle('on',b.dataset.c===k));
+  document.getElementById('slabcap').textContent=C.name;
+  [b1,b2].forEach(b=>b.querySelectorAll('.tx').forEach(t=>{
+    if(t.dataset.k===k){t.style.backgroundImage=`url(${TEX[k]})`;
+      if(first||!window.gsap){t.classList.add('on');t.style.opacity=1;t.style.clipPath='none';}
+      else{t.style.zIndex=2;gsap.fromTo(t,{opacity:1,clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.25,ease:'power3.inOut',onComplete:()=>{t.style.zIndex='';}});}
+    }else if(!first&&window.gsap){gsap.to(t,{opacity:0,duration:.3,delay:1.2})}else{t.style.opacity=0}
+  }));
+  if(!first&&window.gsap){b1.querySelectorAll('.sheen').forEach(s=>gsap.fromTo(s,{y:0},{y:-1900,duration:1.5,ease:'power2.inOut'}));
+    const sw=document.getElementById('swipe');sw.innerHTML=rowsHTML(k);
+    gsap.fromTo(sw,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.2,ease:'power3.inOut',onComplete:()=>{buildSlab();gsap.set(sw,{clipPath:'inset(0 100% 0 0)'})}});
+  } else buildSlab();
+  iso();applyIso(lastP);
+  if(window.calc)calc();
+}
+document.querySelectorAll('.sw,#colors li').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.c!==cur)setColor(b.dataset.c)}));
+
+/* ===== animación del sistema (pin + scrub) ===== */
+let lastP=SHOT===1?5:0;
+function applyIso(p){ // p: 0..6  (0-5 entra cada capa, 5-6 se arma)
+  lastP=p;const asm=Math.max(0,Math.min(1,p-5));
+  for(let i=0;i<5;i++){const g=document.getElementById('ly'+i);if(!g)continue;
+    const t=Math.max(0,Math.min(1,(p-i)*1.25)),k=1-ease(asm),e=+g.dataset.e*k,x=+g.dataset.x*k,drop=(1-ease(t))*(i===4?0:2.2),slide=(1-ease(t))*(i===4?1.2:0);
+    g.setAttribute('transform',`translate(${f((x+slide)*cc)} ${f((x+slide)*ss-e-drop)})`);g.setAttribute('opacity',f(t));
+    const lab=g.querySelector('.lab');lab.setAttribute('opacity',f(Math.min(t,1-asm)));
+  }
+  const a=Math.min(4,Math.floor(p));
+  document.querySelectorAll('#steps li').forEach((li,i)=>{li.classList.toggle('on',i===a&&p<5.02||p>=5.02&&false);li.classList.toggle('done',i<a||p>=5.02)});
+}
+const ease=t=>1-Math.pow(1-t,3);
+
+/* ===== usos: la foto sigue a la fila ===== */
+(()=>{const lis=document.querySelectorAll('#uses li'),ims=document.querySelectorAll('#ph img'),cap=document.getElementById('phcap');
+  const go=li=>{const u=li.dataset.u;lis.forEach(l=>l.classList.toggle('on',l===li));ims.forEach(i=>i.classList.toggle('on',i.dataset.u===u));cap.textContent=li.querySelector('h4').textContent};
+  lis.forEach(li=>{li.addEventListener('mouseenter',()=>go(li));li.addEventListener('click',()=>go(li))});})();
+
+/* ===== whatsapp, menú ===== */
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.wal').forEach(a=>{a.href=msg('Hola, quiero información sobre el deck Permandeck.');a.target='_blank';a.rel='noopener'});
+$('waPro').href=msg('Hola, soy profesional (instalador, arquitecto o comercio) y quiero conocer las condiciones de Permandeck.');
+(()=>{const m=$('menu'),b=$('mbtn'),set=o=>{m.classList.toggle('on',o);m.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+  b.addEventListener('click',()=>set(true));$('mx').addEventListener('click',()=>set(false));m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));})();
+
+/* ===== kit: cada pieza dibujada aparte ===== */
+function kit(){
+  const k=COL[cur],T=[k.cap,shade(k.cap,-.16),shade(k.cap,-.3)],bw=1.48,bh=.23;
+  const P5=[
+    ()=>box(-.45,-.4,0,.9,.8,.08,PED)+box(-.12,-.12,.08,.24,.24,.74,PED)+box(-.32,-.32,.82,.64,.64,.08,PED),
+    ()=>box(0,0,0,.4,4.2,.3,ALU),
+    ()=>{const M=['#b9b7b2','#8f8d89','#77756f'];return box(.125,.235,-.42,.03,.03,.42,M)+box(0,0,0,.28,.5,.03,CLP)+box(0,.21,.03,.28,.08,.12,CLP)+box(0,.09,.15,.28,.32,.03,CLP)+box(.1,.215,.18,.08,.07,.015,M)},
+    ()=>{let o=box(0,0,0,3.6,bw,bh,T);CELLS.forEach(c=>{const y0=c[0]/148*bw,y1=(c[0]+c[2])/148*bw,z0=bh-(c[1]+c[3])/23*bh,z1=bh-c[1]/23*bh;o+=pg([[3.6,y0,z0],[3.6,y1,z0],[3.6,y1,z1],[3.6,y0,z1]],'#151312','stroke-width=".004"')});return o},
+    ()=>box(0,0,0,3.6,.07,.5,[T[0],T[2],T[2]])+box(0,-.25,.5,3.6,.32,.05,T)
+  ];
+  document.querySelectorAll('#kitg svg').forEach(sv=>{BB=[1e9,1e9,-1e9,-1e9];const g=P5[+sv.dataset.k]();const w=BB[2]-BB[0],h=BB[3]-BB[1],m=Math.max(w,h)*.12;
+    sv.setAttribute('viewBox',[BB[0]-m,BB[1]-m,w+2*m,h+2*m].map(f).join(' '));sv.innerHTML=g;});
+}
+
+/* ===== calculadora ===== */
+function plano(la,an){const sv=$('plano');if(!(la>0&&an>0)){sv.innerHTML='';return}
+  const W=800,H=420,k=Math.min((W-230)/la,(H-110)/an),w=la*k,h=an*k,x=(W-w)/2+34,y=(H-h)/2-4,bw=.153*k;
+  let l='';
+  if(bw>2.2)for(let yy=y+bw;yy<y+h-.5;yy+=bw)l+=`<line x1="${x}" y1="${yy.toFixed(1)}" x2="${x+w}" y2="${yy.toFixed(1)}" stroke="rgba(0,0,0,.45)" stroke-width="1"/>`;
+  for(let xx=x+2.9*k;xx<x+w-.5;xx+=2.9*k)l+=`<line x1="${xx.toFixed(1)}" y1="${y}" x2="${xx.toFixed(1)}" y2="${y+h}" stroke="rgba(20,19,18,.55)" stroke-width="1" stroke-dasharray="4 4"/>`;
+  const C='#ece8e1',tx=TEXH[cur],ph=Math.max(bw,6),fs=Math.round(Math.min(30,Math.max(15,15*800/((sv.clientWidth||800)*1.15))));
+  sv.innerHTML=`<defs><pattern id="ptx" patternUnits="userSpaceOnUse" x="${x}" y="${y}" width="${ph*4}" height="${ph}"><image href="${tx}" width="${ph*4}" height="${ph}" preserveAspectRatio="none"/></pattern>
+   <linearGradient id="plit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
+   <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#ptx)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#plit)"/>${l}
+   <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${C}" stroke-width="1.2"/>
+   <g stroke="${C}" stroke-width=".8" opacity=".7"><path d="M${x},${y+h+14} V${y+h+30} M${x+w},${y+h+14} V${y+h+30} M${x},${y+h+24} H${x+w}"/><path d="M${x-14},${y} H${x-30} M${x-14},${y+h} H${x-30} M${x-24},${y} V${y+h}"/></g>
+   <text x="${x+w/2}" y="${y+h+46}" text-anchor="middle" font-family="Schibsted Grotesk" font-size="${fs}" fill="${C}">${fmt(la)} m</text>
+   <text x="${x-36}" y="${y+h/2}" text-anchor="end" dominant-baseline="middle" font-family="Schibsted Grotesk" font-size="${fs}" fill="${C}">${fmt(an)} m</text>`;
+}
+const fmt=v=>(Math.round(v*100)/100).toLocaleString('es-UY');
+function calc(){const cl=id=>{const v=+$(id).value||0;return Math.min(200,Math.max(0,v))},la=cl('la'),an=cl('an'),m2=la*an;
+  const tablas=Math.ceil(m2/(0.153*2.9)*1.07),rastrel=Math.ceil(m2/0.35*1.05),clips=Math.ceil(m2*19*1.05),sop=Math.ceil(rastrel/0.5),borde=m2>0?Math.ceil(2*(la+an)):0;
+  ensure(cur);plano(la,an);
+  $('rm2').textContent=fmt(m2)+' m²';$('rt').textContent=tablas;$('rr').textContent=rastrel+' m';$('rc').textContent=clips;$('rs').textContent=sop;$('rb').textContent=borde+' m';
+  const w=$('waCalc');w.href=msg(`Hola, quiero el presupuesto de este kit Permandeck: deck de ${fmt(la)} × ${fmt(an)} m (${fmt(m2)} m²), color ${COL[cur].name}. Calculadora: ${tablas} tablas, ${rastrel} m de tirante, ${clips} clips, ${sop} soportes y ${borde} m de perfil de borde.`);
+  w.setAttribute('aria-disabled',m2>0?'false':'true');if(!(m2>0)){w.removeAttribute('href');w.removeAttribute('target')}else w.target='_blank';
+  kit();
+}
+window.calc=calc;
+['la','an'].forEach(i=>$(i).addEventListener('input',calc));
+if(Q.has('la'))$('la').value=Q.get('la');if(Q.has('an'))$('an').value=Q.get('an');
+
+/* ===== formulario → WhatsApp ===== */
+$('form').addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim();
+  const t=`Hola, soy ${v('fn')} (tel. ${v('ft')}${v('fz')?', '+v('fz'):''}). Quiero un presupuesto de deck Permandeck: ${v('fm')?v('fm')+' m² aprox., ':''}para ${v('fu').toLowerCase()}, color: ${v('fc').toLowerCase()}.${v('fx')?' '+v('fx'):''}`;
+  if(matchMedia('(max-width:900px), (pointer:coarse)').matches)location.href=msg(t);else window.open(msg(t),'_blank','noopener')});
+
+/* ===== aviso de scroll ===== */
+(()=>{const c=$('cue');addEventListener('scroll',()=>c.classList.toggle('gone',scrollY>80),{passive:true})})();
+
+/* ===== arranque ===== */
+document.documentElement.classList.add('notr');
+profile();layout();let mobW=innerWidth<=900;addEventListener('resize',()=>{layout();if((innerWidth<=900)!==mobW){mobW=innerWidth<=900;iso();applyIso(lastP)}});
+setColor(cur,true);
+calc();
+setTimeout(()=>Object.keys(COL).forEach(ensure),1200);
+if(SHOT===1||SID==='sistema'){applyIso(5);document.getElementById('steps').classList.add('all')}
+if(SHOT>=1){const id=SID||['','sistema','material','usos','contacto'][SHOT];
+  document.querySelectorAll('header.hero,section').forEach(s=>{if(s.id!==id)s.style.display='none'});
+  if(document.getElementById(id).matches('#sistema,#material,#usos,[data-tone=light]'))document.getElementById('nav').classList.add('light');}
+
+if(SHOT<0){
+  const H=document.documentElement;requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.remove('notr')));
+  // entrada del héroe (CSS) + seguro: a los 1,5 s todo queda visible pase lo que pase
+  H.classList.add('js-ready');setTimeout(()=>H.classList.add('shown'),1500);
+  // revelados al entrar en pantalla (nunca dejan nada oculto si falla: seguro a los 4 s para lo visible)
+  const rv=[...document.querySelectorAll('.h2:not(.hero h1),.colors,.profile,.specs,#usos .ph,.uses li,.ctas li,.cmp tbody tr,.kit>div,.calc,.buy>div,.pros>div,.faq,.form')];
+  rv.forEach(e=>e.classList.add('rv'));
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px 15% 0px'});rv.forEach(e=>io.observe(e))}else H.classList.add('shown-all');
+  // navegación: cambia al instante según la sección que tiene debajo
+  const nav=document.getElementById('nav'),light=[...document.querySelectorAll('#sistema,#material,#cifras,#usos,[data-tone=light]')];
+  const navUpd=()=>navSet();const navSet=()=>{const y=nav.offsetHeight-1;let L=false;light.forEach(sec=>{const r=sec.getBoundingClientRect();if(r.top<=y&&r.bottom>y)L=true});nav.classList.toggle('light',L);nav.classList.toggle('solid',scrollY>8)};
+  addEventListener('scroll',navUpd,{passive:true});addEventListener('resize',navUpd);navSet();if(window.ScrollTrigger)ScrollTrigger.addEventListener('refresh',navSet);
+}
+if(window.gsap&&SHOT<0){
+  gsap.registerPlugin(ScrollTrigger);
+  // parallax suave del héroe
+  gsap.to('#stage',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  // pin del sistema
+  if(innerWidth>900){
+    const st={p:0};
+    gsap.to(st,{p:6,ease:'none',scrollTrigger:{trigger:'#sistema',start:'top top',end:'+=3200',pin:true,anticipatePin:1,scrub:.6},onUpdate:()=>applyIso(st.p)});
+  } else applyIso(5);
+
+} else if(SHOT<0){applyIso(5)}
+{const cf=document.querySelector('.cif');if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){cf.classList.add('lit');io.disconnect()}},{threshold:.4});io.observe(cf)}}
+if(Q.has('dbg'))setTimeout(()=>{const W=innerWidth,o=[...document.querySelectorAll('body *')].filter(e=>!e.closest('.stage,.slab,svg,.menu')&&e.getBoundingClientRect().right>W+1&&getComputedStyle(e).position!=='fixed').map(e=>(e.id||e.className||e.tagName)+':'+Math.round(e.getBoundingClientRect().right));document.body.dataset.dbg=document.documentElement.scrollWidth+'/'+W+' '+o.slice(0,12).join(' | ')},2500);
+if(Q.has('y'))setTimeout(()=>{scrollTo(0,+Q.get('y'));window.ScrollTrigger&&ScrollTrigger.update()},400);
+})();
+</script>
+</body>
+</html>
