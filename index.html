@@ -560,6 +560,11 @@ footer .e a{display:inline-block;padding:12px 0}
 @media (max-width:1200px) and (min-width:901px){.kit>div:nth-child(3n+1){padding-left:0}}
 #contacto>.wrap.grid{grid-template-rows:auto auto 1fr}
 #sistema{min-height:0}
+
+/* 25-12: Botón de arrepentimiento visible en el primer acceso en todas las pantallas (Ley 20.531 art. 108) */
+.nav .arr-bar{display:none}
+@media (max-width:1280px){.nav .right a.arr{display:none}.nav .arr-bar{display:block;grid-column:1/-1;justify-self:end;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding-top:6px;white-space:nowrap;min-height:24px}}
+@media (max-width:900px){.nav .arr-bar{justify-self:start;padding-top:4px}}
 </style>
 <script src="js/consent.js"></script>
 </head>
@@ -578,7 +583,8 @@ footer .e a{display:inline-block;padding:12px 0}
     <li><a href="blog/">Blog</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
-  <div class="right"><a class="arr" href="arrepentimiento.html"><span class="f">Botón de a</span><span class="sh">A</span>rrepentimiento</a><a class="wal navbtn" href="#contacto">Pedí presupuesto</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Menú</button></div>
+  <div class="right"><a class="arr" href="arrepentimiento.html">Botón de arrepentimiento</a><a class="wal navbtn" href="#contacto">Pedí presupuesto</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Menú</button></div>
+  <a class="arr-bar" href="arrepentimiento.html">Botón de arrepentimiento</a>
 </nav>
 <div class="menu" id="menu" aria-hidden="true">
   <button class="x" id="mx">Cerrar</button>

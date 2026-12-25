@@ -44,11 +44,15 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;mar
 footer a{color:var(--paper);text-decoration:none}
 footer a:hover{text-decoration:underline}
 @media(max-width:520px){body{font-size:17px}main{padding-top:40px}th,td{display:block;width:100%;padding:4px 0}th{border-bottom:0;padding-top:12px}}
+
+/* 25-12: Botón de arrepentimiento en el primer acceso (Ley 20.531 art. 108) */
+.top>span{flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:640px){.top{flex-wrap:wrap}.top>span{width:100%;justify-content:flex-start;gap:4px 18px!important}.top .arrl{font-size:14px}}
 </style>
 <script src="js/consent.js"></script>
 </head>
 <body>
-<header class="top"><a href="/" aria-label="Permandeck, inicio" style="border:0"><picture><source type="image/webp" srcset="logo/Permandeck-principal-blanco.webp"><img src="logo/Permandeck-principal-blanco.png" alt="Permandeck" width="158" height="17"></picture></a><span style="display:flex;align-items:center;gap:22px"><a href="blog/">Blog</a><a href="/">Volver al sitio</a></span></header>
+<header class="top"><a href="/" aria-label="Permandeck, inicio" style="border:0"><picture><source type="image/webp" srcset="logo/Permandeck-principal-blanco.webp"><img src="logo/Permandeck-principal-blanco.png" alt="Permandeck" width="158" height="17"></picture></a><span style="display:flex;align-items:center;gap:22px"><a class="arrl" href="arrepentimiento.html">Botón de arrepentimiento</a><a href="blog/">Blog</a><a href="/">Volver al sitio</a></span></header>
 <main>
 
 <h1>Botón de arrepentimiento</h1>

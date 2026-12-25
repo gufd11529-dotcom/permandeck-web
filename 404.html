@@ -55,10 +55,14 @@ details p{margin:8px 0 0}
 .cta .btn{background:var(--paper);color:var(--ink);margin-top:10px}
 .cta .btn.o{background:transparent;color:var(--paper);border:1px solid var(--paper)}
 .rel{list-style:none;padding:0}.rel li{margin:0}.rel a{display:flex;align-items:center;min-height:44px}
+
+/* 25-12: Botón de arrepentimiento en el primer acceso (Ley 20.531 art. 108) */
+.top>span{flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:640px){.top{flex-wrap:wrap}.top>span{width:100%;justify-content:flex-start;gap:4px 18px!important}.top .arrl{font-size:14px}}
 </style>
 </head>
 <body>
-<header class="top"><a href="/" aria-label="Permandeck, inicio" style="border:0"><picture><source type="image/webp" srcset="/logo/Permandeck-principal-blanco.webp"><img src="/logo/Permandeck-principal-blanco.png" alt="Permandeck" width="158" height="17"></picture></a><span style="display:flex;align-items:center;gap:22px"><a href="/blog/">Blog</a><a href="/">Volver al sitio</a></span></header>
+<header class="top"><a href="/" aria-label="Permandeck, inicio" style="border:0"><picture><source type="image/webp" srcset="/logo/Permandeck-principal-blanco.webp"><img src="/logo/Permandeck-principal-blanco.png" alt="Permandeck" width="158" height="17"></picture></a><span style="display:flex;align-items:center;gap:22px"><a class="arrl" href="/arrepentimiento.html">Botón de arrepentimiento</a><a href="/blog/">Blog</a><a href="/">Volver al sitio</a></span></header>
 <main style="padding:72px var(--pad) 96px">
 <h1>Esta página no existe</h1>
 <p class="lead">Puede que el enlace esté mal escrito o que la página ya no esté. Podés volver al inicio o ir a la calculadora.</p>
